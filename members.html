@@ -204,12 +204,20 @@
       outline: 2px solid var(--roster-accent);
       outline-offset: 4px;
     }
-    .members-roster-v110 .pi-detail-body { padding: 5px 0 24px; color: var(--roster-text); }
+    .members-roster-v110 .pi-detail-body {
+      width: 100%;
+      max-width: none;
+      padding: 6px 0 22px;
+      color: var(--roster-text);
+    }
+    .members-roster-v110 .pi-profile-nav { display: none; }
     .members-roster-v110 .pi-history {
       display: grid;
-      grid-template-columns: repeat(2,minmax(0,1fr));
-      gap: 24px 42px;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      align-items: start;
+      gap: 20px 40px;
     }
+    .members-roster-v110 .pi-history > div { min-width: 0; }
     .members-roster-v110 .pi-history h3 {
       color: var(--roster-accent);
       margin: 0 0 12px;
@@ -217,26 +225,167 @@
       text-transform: uppercase;
       letter-spacing: .06em;
     }
-    .members-roster-v110 .pi-list {
+    .members-roster-v110 .pi-list,
+    .members-roster-v110 .pi-awards-list {
       list-style: none;
       padding: 0;
       margin: 0;
       font-size: 14px;
-      line-height: 1.65;
+      line-height: 1.5;
+      min-width: 0;
     }
-    .members-roster-v110 .pi-list li { padding: 7px 0; }
-    .members-roster-v110 .pi-awards-list { list-style: none; padding: 0; margin: 0; }
+    .members-roster-v110 .pi-education-context {
+      margin: 0 0 10px;
+      font-size: 13px;
+      line-height: 1.5 !important;
+      color: var(--roster-text);
+    }
+    .members-roster-v110 .pi-history .pi-list li {
+      display: grid;
+      grid-template-columns: 102px minmax(0,1fr);
+      align-items: baseline;
+      gap: 10px;
+      padding: 8px 0;
+      border-top: 1px solid rgba(255,255,255,.075);
+      min-width: 0;
+    }
+    .members-roster-v110 .pi-history .pi-education-list li {
+      grid-template-columns: 52px minmax(0,1fr);
+    }
+    .members-roster-v110 .pi-history time,
+    .members-roster-v110 .pi-awards-list time {
+      font-size: 12px;
+      color: var(--roster-accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .members-roster-v110 .pi-history .pi-list li > span {
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+    .members-roster-v110 .pi-awards-list {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      column-gap: 40px;
+      row-gap: 0;
+    }
     .members-roster-v110 .pi-awards-list li {
       display: grid;
-      grid-template-columns: 92px minmax(0,1fr);
-      gap: 14px;
-      padding: 12px 0;
+      grid-template-columns: 67px minmax(0,1fr);
+      align-items: baseline;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,.075);
+      min-width: 0;
       font-size: 14px;
       line-height: 1.5;
     }
-    .members-roster-v110 .pi-awards-list time { font-size: 13px; color: var(--roster-accent); }
-    .members-roster-v110 .pi-awards-list strong { display: block; color: #f0f3f5; font-size: 14px; }
-    .members-roster-v110 .pi-awards-list span { display: block; margin-top: 3px; color: var(--roster-text); }
+    .members-roster-v110 .pi-awards-list strong {
+      display: block;
+      color: #f0f3f5;
+      font-size: 14px;
+      font-weight: 650;
+    }
+    .members-roster-v110 .pi-awards-list span {
+      display: block;
+      margin-top: 3px;
+      color: var(--roster-text);
+      font-size: 13px;
+    }
+    .members-roster-v110 .pi-service-list {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      column-gap: 40px;
+      row-gap: 0;
+    }
+    .members-roster-v110 .pi-service-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,.075);
+      min-width: 0;
+    }
+    .members-roster-v110 .pi-service-list strong {
+      display: block;
+      color: #f0f3f5;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .members-roster-v110 .pi-service-list span { color: var(--roster-text); }
+    /* The three disclosure controls share one horizontal row on desktop.
+       Native details elements remain the mobile and no-JavaScript fallback. */
+    @media (min-width: 900px) {
+      .members-roster-v110 .pi-details[data-enhanced="true"] {
+        border: 0;
+      }
+      .members-roster-v110 .pi-details[data-enhanced="true"] .pi-profile-nav {
+        display: grid;
+        grid-template-columns: 1.45fr 1fr 1fr;
+        gap: 10px;
+        width: 100%;
+        border-bottom: 1px solid var(--roster-line);
+      }
+      .members-roster-v110 .pi-profile-nav button {
+        appearance: none;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-width: 0;
+        width: 100%;
+        gap: 12px;
+        padding: 14px 12px 16px;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        background: none;
+        color: var(--roster-text);
+        font-family: inherit;
+        font-size: clamp(13px,1.15vw,16px);
+        font-weight: 700;
+        line-height: 1.35;
+        text-align: left;
+        cursor: pointer;
+      }
+      .members-roster-v110 .pi-profile-nav button::after {
+        content: "";
+        flex: 0 0 7px;
+        width: 7px;
+        height: 7px;
+        border-right: 1.5px solid var(--roster-accent);
+        border-bottom: 1.5px solid var(--roster-accent);
+        transform: rotate(45deg);
+        transition: transform .18s;
+      }
+      .members-roster-v110 .pi-profile-nav button[aria-expanded="true"] {
+        color: #fff;
+        border-bottom-color: var(--roster-accent);
+      }
+      .members-roster-v110 .pi-profile-nav button[aria-expanded="true"]::after {
+        transform: rotate(225deg);
+      }
+      .members-roster-v110 .pi-profile-nav button:hover { color: #fff; }
+      .members-roster-v110 .pi-profile-nav button:focus-visible {
+        outline: 2px solid var(--roster-accent);
+        outline-offset: -3px;
+      }
+      .members-roster-v110 .pi-details[data-enhanced="true"] details:not([open]) {
+        display: none;
+      }
+      .members-roster-v110 .pi-details[data-enhanced="true"] details > summary {
+        display: none;
+      }
+      .members-roster-v110 .pi-details[data-enhanced="true"] .pi-detail-body {
+        padding-top: 20px;
+      }
+    }
+    @media (max-width: 899px) {
+      .members-roster-v110 .pi-history,
+      .members-roster-v110 .pi-awards-list,
+      .members-roster-v110 .pi-service-list {
+        grid-template-columns: minmax(0,1fr);
+        gap: 0;
+      }
+      .members-roster-v110 .pi-history { gap: 22px; }
+    }
     .members-roster-v110 .roster-group { margin: 0 0 58px; }
     .members-roster-v110 .roster-group:last-child { margin-bottom: 0; }
     .members-roster-v110 .roster-heading {
@@ -425,29 +574,35 @@
       </section>
 
       <section class="pi-details" aria-label="Principal investigator's academic profile">
-        <details>
+        <div class="pi-profile-nav" role="group" aria-label="Academic profile sections">
+          <button type="button" aria-controls="pi-education-experience" aria-expanded="false">Education &amp; Professional Experience</button>
+          <button type="button" aria-controls="pi-honors-awards" aria-expanded="false">Honors &amp; Awards</button>
+          <button type="button" aria-controls="pi-academic-service" aria-expanded="false">Academic Service</button>
+        </div>
+        <details id="pi-education-experience" name="pi-profile-details">
           <summary>Education &amp; Professional Experience</summary>
           <div class="pi-detail-body pi-history">
             <div>
               <h3>Education</h3>
-              <ul class="pi-list">
-                  <li>Ph.D. in Electrical and Electronic Engineering, Yonsei University, Korea, 2007</li>
-                  <li>M.S. in Electrical and Electronic Engineering, Yonsei University, Korea, 2004</li>
-                  <li>B.S. in Electrical and Electronic Engineering, Yonsei University, Korea, 2002</li>
+              <p class="pi-education-context">Electrical and Electronic Engineering · Yonsei University, Korea</p>
+              <ul class="pi-list pi-education-list">
+                <li><time datetime="2007">2007</time><span>Ph.D.</span></li>
+                <li><time datetime="2004">2004</time><span>M.S.</span></li>
+                <li><time datetime="2002">2002</time><span>B.S.</span></li>
               </ul>
             </div>
             <div>
               <h3>Professional Experience</h3>
               <ul class="pi-list">
-                  <li>Professor, Sejong University, Korea, 2025–Present</li>
-                  <li>Professor, Hanbat National University, Korea, 2010–2025</li>
-                  <li>Research Professor, Yonsei University, Korea, 2009–2010</li>
-                  <li>Postdoctoral Researcher, University of California, Berkeley, USA, 2008</li>
+                <li><time>2025–Present</time><span>Professor, Sejong University, Korea</span></li>
+                <li><time>2010–2025</time><span>Professor, Hanbat National University, Korea</span></li>
+                <li><time>2009–2010</time><span>Research Professor, Yonsei University, Korea</span></li>
+                <li><time datetime="2008">2008</time><span>Postdoctoral Researcher, University of California, Berkeley, USA</span></li>
               </ul>
             </div>
           </div>
         </details>
-        <details>
+        <details id="pi-honors-awards" name="pi-profile-details">
           <summary>Honors &amp; Awards</summary>
           <div class="pi-detail-body">
             <ul class="pi-awards-list">
@@ -465,19 +620,43 @@
             </ul>
           </div>
         </details>
-        <details>
+        <details id="pi-academic-service" name="pi-profile-details">
           <summary>Academic Service</summary>
           <div class="pi-detail-body">
-            <ul class="pi-list">
-                  <li>Associate Editor, IJCAS</li>
-                  <li>Board Member, Korea Society for Naval Science &amp; Technology</li>
-                  <li>Editor, Institute of Control, Robotics, and Systems</li>
-                  <li>Editor, KIEE Information and Control</li>
-                  <li>Board Member, KIEE Information and Control Division</li>
+            <ul class="pi-list pi-service-list">
+              <li><strong>Associate Editor</strong><span>IJCAS</span></li>
+              <li><strong>Board Member</strong><span>Korea Society for Naval Science &amp; Technology</span></li>
+              <li><strong>Editor</strong><span>Institute of Control, Robotics, and Systems</span></li>
+              <li><strong>Editor</strong><span>KIEE Information and Control</span></li>
+              <li><strong>Board Member</strong><span>KIEE Information and Control Division</span></li>
             </ul>
           </div>
         </details>
       </section>
+
+      <script>
+        (() => {
+          const profile = document.querySelector(".members-roster-v110 .pi-details");
+          if (!profile) return;
+          const buttons = Array.from(profile.querySelectorAll(".pi-profile-nav button"));
+          const panels = buttons.map(button => document.getElementById(button.getAttribute("aria-controls")));
+          if (panels.some(panel => !panel) || panels.length !== 3) return;
+          const sync = () => {
+            buttons.forEach((button, i) => button.setAttribute("aria-expanded", String(panels[i].open)));
+          };
+          buttons.forEach((button, i) => {
+            button.addEventListener("click", () => {
+              const shouldOpen = !panels[i].open;
+              panels.forEach(panel => { panel.open = false; });
+              if (shouldOpen) panels[i].open = true;
+              sync();
+            });
+            panels[i].addEventListener("toggle", sync);
+          });
+          sync();
+          profile.dataset.enhanced = "true";
+        })();
+      </script>
 
       <section class="roster-group" aria-labelledby="postdoc-title">
         <div class="roster-heading"><h2 id="postdoc-title">Postdoctoral Researchers</h2><span>1</span></div>
