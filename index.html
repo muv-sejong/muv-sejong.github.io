@@ -60,7 +60,34 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="style.css?v=94" />
+  <link rel="stylesheet" href="style.css?v=95" />
+  <style>
+    /* Homepage-only video backgrounds. Shared styles and subpages remain unchanged. */
+    main > [data-home-video] {
+      isolation: isolate;
+      background-image: var(--home-poster);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    main > [data-home-video] > .home-bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity .35s ease;
+    }
+    main > [data-home-video] > .home-bg-video.is-ready { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      main > [data-home-video] > .home-bg-video { display: none; }
+    }
+  </style>
 </head>
 <body>
 
@@ -79,13 +106,8 @@
 
 
 <main>
-  <section class="hero hero-video-section">
-    <video class="hero-video hero-video-pc" autoplay muted loop playsinline poster="assets/research.png">
-      <source src="assets/hero.mp4" type="video/mp4" />
-    </video>
-    <video class="hero-video hero-video-mobile" autoplay muted loop playsinline poster="assets/research.png">
-      <source src="assets/hero-mobile.mp4" type="video/mp4" />
-    </video>
+  <section class="hero hero-video-section" data-home-video style="--home-poster:url('assets/auv-poster.jpg')">
+    <video class="home-bg-video" muted loop playsinline preload="none" poster="assets/auv-poster.jpg" data-src="assets/auv.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback></video>
     <div class="hero-overlay"></div>
     <div class="hero-grid"></div>
     <div class="hero-content">
@@ -101,7 +123,8 @@
     </div>
   </section>
 
-  <section class="landing-panel" style="--bg:url('assets/research.png')">
+  <section class="landing-panel" data-home-video style="--bg:url('assets/torpedo-poster.jpg');--home-poster:url('assets/torpedo-poster.jpg')">
+    <video class="home-bg-video" muted loop playsinline preload="none" poster="assets/torpedo-poster.jpg" data-src="assets/torpedo.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback></video>
     <div class="panel-overlay"></div>
     <div class="panel-content">
       <p class="eyebrow">Research</p>
@@ -116,7 +139,8 @@
     </div>
   </section>
 
-  <section class="landing-panel" style="--bg:url('assets/projects.png')">
+  <section class="landing-panel" data-home-video style="--bg:url('assets/manta-poster.jpg');--home-poster:url('assets/manta-poster.jpg')">
+    <video class="home-bg-video" muted loop playsinline preload="none" poster="assets/manta-poster.jpg" data-src="assets/manta.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback></video>
     <div class="panel-overlay"></div>
     <div class="panel-content">
       <p class="eyebrow">Projects</p>
@@ -197,6 +221,83 @@
   <span>© 2026 MARINE UNMANNED VEHICLE LABORATORY. All rights reserved.</span>
 </footer>
 <script src="script.js"></script>
+<script>
+(() => {
+  const videos = [...document.querySelectorAll('main > [data-home-video] > .home-bg-video')];
+  if (!videos.length) return;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const connection = navigator.connection;
+  let active = null;
+  let scheduled = false;
+
+  function stop(video) {
+    if (!video) return;
+    video.pause();
+  }
+
+  function update() {
+    scheduled = false;
+    let next = null;
+    const height = document.documentElement.clientHeight || window.innerHeight;
+    if (!document.hidden && !motion.matches && !(connection && connection.saveData)) {
+      let mostVisible = 0;
+      for (const video of videos) {
+        const rect = video.parentElement.getBoundingClientRect();
+        const visible = Math.max(0, Math.min(rect.bottom, height) - Math.max(rect.top, 0));
+        // Use visible screen area rather than section percentage on tall mobile panels.
+        if (visible >= Math.min(120, height * .2) && visible > mostVisible) {
+          next = video;
+          mostVisible = visible;
+        }
+      }
+    }
+    if (next === active) return;
+    stop(active);
+    active = next;
+    if (!active) return;
+    const video = active;
+    video.muted = true;
+    if (!video.getAttribute('src')) video.src = video.dataset.src;
+    const play = video.play();
+    if (play && typeof play.catch === 'function') {
+      play.catch(() => {
+        if (active === video) video.classList.remove('is-ready');
+      });
+    }
+  }
+
+  function schedule() {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(update);
+    }
+  }
+
+  for (const video of videos) {
+    video.addEventListener('playing', () => {
+      if (video !== active || document.hidden || motion.matches || (connection && connection.saveData)) {
+        stop(video);
+        return;
+      }
+      video.classList.add('is-ready');
+    });
+    video.addEventListener('error', () => video.classList.remove('is-ready'));
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stop(active);
+      active = null;
+    } else schedule();
+  });
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
+  if (motion.addEventListener) motion.addEventListener('change', schedule);
+  else if (motion.addListener) motion.addListener(schedule);
+  if (connection && connection.addEventListener) connection.addEventListener('change', schedule);
+  schedule();
+})();
+</script>
+
 
 </body>
 </html>
