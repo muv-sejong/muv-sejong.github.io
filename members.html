@@ -48,38 +48,313 @@
   </script>
   <link rel="stylesheet" href="style.css?v=95" />
   <style>
-    /* Five member counts; scoped to the Members metric grid only. */
-    .metric-grid.compact.member-counts {
-      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-      max-width: 980px !important;
+    /* Members page only: a compact hero, one PI profile and role-based roster. */
+    .members-hero .member-count-label {
+      margin: 24px 0 0 !important;
+      color: rgba(255,255,255,.78) !important;
+      font-size: 12px !important;
+      font-weight: 700;
+      letter-spacing: .07em;
+    }
+    .members-hero .metric-grid.compact.member-counts {
+      display: grid !important;
+      grid-template-columns: repeat(5, minmax(0,1fr)) !important;
       width: 100%;
-      gap: 10px !important;
+      max-width: 900px !important;
+      gap: 0 !important;
+      margin: 12px 0 0 !important;
+      border-top: 1px solid rgba(255,255,255,.25);
     }
-    .metric-grid.compact.member-counts > div {
+    .members-hero .member-counts > div {
       min-width: 0;
-      padding: 14px 10px !important;
+      padding: 16px 12px 3px !important;
+      background: none !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
     }
-    .metric-grid.compact.member-counts > div > span {
-      font-size: 10.5px !important;
-      line-height: 1.25 !important;
+    .members-hero .member-counts > div::before { content: none !important; }
+    .members-hero .member-counts > div:first-child { padding-left: 0 !important; }
+    .members-hero .member-counts > div + div { border-left: 1px solid rgba(255,255,255,.17) !important; }
+    .members-hero .member-counts strong { font-size: clamp(28px,3vw,44px) !important; color: #fff !important; }
+    .members-hero .member-counts span {
+      font-size: 11px !important;
+      line-height: 1.35 !important;
+      color: rgba(255,255,255,.75) !important;
+      text-transform: none !important;
+      letter-spacing: .01em !important;
       overflow-wrap: anywhere;
     }
+    .members-roster-v109 {
+      --roster-line: rgba(255,255,255,.14);
+      --roster-text: rgba(255,255,255,.74);
+      --roster-accent: #79cdec;
+      padding: clamp(54px,6vw,100px) 8vw !important;
+      background: #050608;
+    }
+    .members-roster-v109 .section-inner { max-width: 1180px; min-width: 0; }
+    .members-roster-v109 .pi-overview {
+      display: grid;
+      grid-template-columns: minmax(170px,235px) minmax(0,1fr);
+      align-items: center;
+      gap: clamp(26px,5vw,68px);
+      padding: 0 0 32px;
+    }
+    .members-roster-v109 .pi-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4/5;
+      object-fit: contain;
+      background: #0c1015;
+    }
+    .members-roster-v109 .pi-overview .pi-kicker {
+      margin: 0 0 14px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--roster-accent);
+    }
+    .members-roster-v109 .pi-overview h2 {
+      margin: 0 0 12px !important;
+      font-size: clamp(34px,4.3vw,62px) !important;
+      line-height: 1.04 !important;
+      letter-spacing: -.035em;
+      font-weight: 800;
+      text-transform: none !important;
+    }
+    .members-roster-v109 .pi-affiliation {
+      margin: 0;
+      font-size: clamp(15px,1.3vw,18px);
+      line-height: 1.6;
+      color: var(--roster-text);
+    }
+    .members-roster-v109 .pi-identity-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin: 25px 0 0;
+    }
+    .members-roster-v109 .pi-identity-links a {
+      color: #f3f5f7;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 650;
+      line-height: 1.4;
+      text-decoration: none;
+    }
+    .members-roster-v109 .pi-identity-links a:hover { color: var(--roster-accent); }
+    .members-roster-v109 .pi-identity-links img { width: 19px; height: 19px; object-fit: contain; }
+    .members-roster-v109 .pi-details { border-top: 1px solid var(--roster-line); margin-bottom: 70px; }
+    .members-roster-v109 .pi-details details { margin: 0; border-bottom: 1px solid var(--roster-line); }
+    .members-roster-v109 .pi-details summary {
+      display: flex;
+      list-style: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      padding: 19px 2px;
+      font-size: clamp(15px,1.5vw,19px);
+      font-weight: 700;
+      color: #edf2f6;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .members-roster-v109 .pi-details summary::-webkit-details-marker { display: none; }
+    .members-roster-v109 .pi-details summary::after {
+      content: "";
+      flex: 0 0 8px;
+      width: 8px;
+      height: 8px;
+      border-right: 1.5px solid var(--roster-accent);
+      border-bottom: 1.5px solid var(--roster-accent);
+      transform: rotate(45deg);
+      margin-right: 6px;
+      transition: transform .18s;
+    }
+    .members-roster-v109 .pi-details details[open] summary::after { transform: rotate(225deg); }
+    .members-roster-v109 .pi-details summary:focus-visible, .members-roster-v109 a:focus-visible, .members-roster-v109 .roster-grid:focus-visible {
+      outline: 2px solid var(--roster-accent);
+      outline-offset: 4px;
+    }
+    .members-roster-v109 .pi-detail-body { padding: 5px 0 24px; color: var(--roster-text); }
+    .members-roster-v109 .pi-history {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 24px 42px;
+    }
+    .members-roster-v109 .pi-history h3 {
+      color: var(--roster-accent);
+      margin: 0 0 12px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .members-roster-v109 .pi-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .members-roster-v109 .pi-list li { padding: 7px 0; }
+    .members-roster-v109 .pi-awards-list { list-style: none; padding: 0; margin: 0; }
+    .members-roster-v109 .pi-awards-list li {
+      display: grid;
+      grid-template-columns: 92px minmax(0,1fr);
+      gap: 14px;
+      padding: 12px 0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .members-roster-v109 .pi-awards-list time { font-size: 13px; color: var(--roster-accent); }
+    .members-roster-v109 .pi-awards-list strong { display: block; color: #f0f3f5; font-size: 14px; }
+    .members-roster-v109 .pi-awards-list span { display: block; margin-top: 3px; color: var(--roster-text); }
+    .members-roster-v109 .roster-group { margin: 0 0 58px; }
+    .members-roster-v109 .roster-group:last-child { margin-bottom: 0; }
+    .members-roster-v109 .roster-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 22px;
+      padding: 0 0 14px;
+      border-bottom: 1px solid var(--roster-line);
+    }
+    .members-roster-v109 .roster-heading h2 {
+      font-size: clamp(24px,2.6vw,37px) !important;
+      line-height: 1.13 !important;
+      letter-spacing: -.025em !important;
+      margin: 0 !important;
+      text-transform: uppercase !important;
+    }
+    .members-roster-v109 .roster-heading span {
+      color: var(--roster-text);
+      font-size: 13px;
+      flex: 0 0 auto;
+    }
+    .members-roster-v109 .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(5,minmax(0,1fr));
+      gap: clamp(14px,2vw,24px);
+      align-items: start;
+    }
+    .members-roster-v109 .roster-grid--single { grid-template-columns: minmax(0,220px); }
+    .members-roster-v109 .roster-person { min-width: 0; }
+    .members-roster-v109 .roster-photo-frame {
+      display: block;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4/5;
+      overflow: hidden;
+      background: #0c1015;
+    }
+    .members-roster-v109 .roster-photo-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .members-roster-v109 .roster-photo-frame.postdoc-photo { background: #f5f5f5; }
+    .members-roster-v109 .roster-person h3 {
+      margin: 13px 0 5px !important;
+      font-size: clamp(16px,1.5vw,20px) !important;
+      font-weight: 750;
+      line-height: 1.3 !important;
+      text-transform: none !important;
+      letter-spacing: -.01em !important;
+      color: #f4f5f6;
+      overflow-wrap: break-word;
+    }
+    .members-roster-v109 .roster-meta {
+      font-size: 13px;
+      line-height: 1.48;
+      margin: 0;
+      color: var(--roster-text);
+    }
+    .members-roster-v109 .roster-interests {
+      color: rgba(255,255,255,.6);
+      font-size: 12px;
+      margin: 9px 0 0;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+    .members-roster-v109 .incoming-summary {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 14px 0 18px;
+    }
+    .members-roster-v109 .incoming-summary h3 { margin: 0 0 4px; font-size: 18px; color: #f4f5f6; }
+    .members-roster-v109 .incoming-summary p { margin: 0; font-size: 14px; color: var(--roster-text); }
+    .members-roster-v109 .incoming-card-frame {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 7px;
+      padding: 16px;
+      aspect-ratio: 4/5;
+      background: linear-gradient(150deg,#111b23,#0a0e12);
+      border: 1px solid var(--roster-line);
+      color: var(--roster-accent);
+    }
+    .members-roster-v109 .incoming-card-frame strong { font-size: 15px; line-height: 1.35; }
+    .members-roster-v109 .incoming-card-frame span { font-size: 12px; color: var(--roster-text); }
+    .members-roster-v109 .roster-scroll-hint { display: none; }
+    @media (max-width: 1020px) {
+      .members-roster-v109 .roster-grid:not(.roster-grid--single) {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(168px, 205px);
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x proximity;
+        scrollbar-width: thin;
+        overscroll-behavior-x: contain;
+        padding: 0 0 12px;
+      }
+      .members-roster-v109 .roster-grid:not(.roster-grid--single) .roster-person { scroll-snap-align: start; }
+      .members-roster-v109 .roster-scroll-hint { display: inline; color: var(--roster-accent); font-size: 12px; }
+    }
     @media (max-width: 760px) {
+      .members-hero .member-count-label { margin-top: 15px !important; font-size: 10px !important; }
       .members-hero .metric-grid.compact.member-counts {
-        grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+        grid-template-columns: repeat(6,minmax(0,1fr)) !important;
+        gap: 0 !important;
         max-width: 100% !important;
-        gap: 6px !important;
       }
-      .members-hero .metric-grid.compact.member-counts > div {
-        grid-column: span 2;
-        padding: 9px 7px !important;
-      }
-      .members-hero .metric-grid.compact.member-counts > div:nth-last-child(-n+2) {
+      .members-hero .member-counts > div { grid-column: span 2; padding: 10px 7px !important; }
+      .members-hero .member-counts > div:nth-child(4),
+      .members-hero .member-counts > div:nth-child(5) {
         grid-column: span 3;
+        border-top: 1px solid rgba(255,255,255,.17) !important;
       }
-      .members-hero .metric-grid.compact.member-counts > div > span {
-        font-size: 9px !important;
-      }
+      .members-hero .member-counts > div:nth-child(4) { border-left: 0 !important; padding-left: 0 !important; }
+      .members-hero .member-counts strong { font-size: 27px !important; }
+      .members-hero .member-counts span { font-size: 10px !important; }
+      .members-roster-v109 { padding: 48px 6vw 64px !important; }
+      .members-roster-v109 .pi-overview { grid-template-columns: 112px minmax(0,1fr); gap: 18px; align-items: start; }
+      .members-roster-v109 .pi-overview h2 { font-size: clamp(25px,6.5vw,36px) !important; }
+      .members-roster-v109 .pi-affiliation { font-size: 13px; line-height: 1.5; }
+      .members-roster-v109 .pi-overview .pi-kicker { font-size: 10px; letter-spacing: .04em; margin-bottom: 8px; }
+      .members-roster-v109 .pi-identity-links { margin-top: 16px; gap: 10px 14px; }
+      .members-roster-v109 .pi-identity-links a { font-size: 12px; }
+      .members-roster-v109 .pi-details { margin-bottom: 50px; }
+      .members-roster-v109 .pi-history { grid-template-columns: 1fr; gap: 20px; }
+      .members-roster-v109 .pi-awards-list li { grid-template-columns: 65px minmax(0,1fr); gap: 9px; }
+      .members-roster-v109 .roster-group { margin-bottom: 40px; }
+      .members-roster-v109 .roster-heading h2 { font-size: clamp(22px,5.8vw,31px) !important; }
+      .members-roster-v109 .roster-heading { align-items: center; }
+      .members-roster-v109 .roster-grid--single { grid-template-columns: minmax(0,185px); }
+    }
+    @media (max-width: 350px) {
+      .members-roster-v109 .pi-overview { grid-template-columns: 92px minmax(0,1fr); gap: 13px; }
+      .members-roster-v109 .roster-heading span { font-size: 11px; }
     }
   </style>
 </head>
@@ -106,10 +381,7 @@
     <div class="page-hero-content">
       <p class="eyebrow">Members</p>
       <h1>PEOPLE BEHIND MARINE AUTONOMY.</h1>
-      <p>
-        Researchers working across guidance, control, simulation, marine robotics,
-        and defense AI.
-      </p>
+      <p class="member-count-label">Spring 2027 membership, including incoming students</p>
       <div class="metric-grid compact member-counts page-metrics">
         <div><strong class="count" data-target="1">0</strong><span>Principal Investigator</span></div>
         <div><strong class="count" data-target="1">0</strong><span>Postdoctoral Researcher</span></div>
@@ -120,220 +392,147 @@
     </div>
   </section>
 
-  <section class="content-section members-content">
+  <section class="content-section members-roster-v109">
     <div class="section-inner">
 
-      <section class="pi-feature-block">
-        <div class="pi-portrait-panel">
-          <div class="pi-portrait-frame">
-            <img src="assets/prof-dowan-kim.png" alt="Dowan Kim" />
-          </div>
-        </div>
-
-        <div class="pi-main-panel">
-          <p class="eyebrow small">Principal Investigator</p>
-          <h2>Dowan Kim</h2>
-          <p class="pi-title">
-            Professor, Department of Defense and AI System Engineering<br />
-            Sejong University, Seoul, Republic of Korea
-          </p>
-          <p class="pi-seo-line">
-            Prof. Dowan Kim leads MUV Lab, the Marine Unmanned Vehicle Laboratory at Sejong University.
-          </p>
-
-          <div class="profile-link-row real-icon-links">
-            <a href="https://scholar.google.com/citations?user=nd1Wk9EAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar profile">
-              <img src="assets/google-scholar-icon.svg" alt="" />
+      <section class="pi-overview" aria-labelledby="pi-name">
+        <img class="pi-photo" src="assets/prof-dowan-kim.png" alt="Dowan Kim" decoding="async" />
+        <div>
+          <p class="pi-kicker">Principal Investigator</p>
+          <h2 id="pi-name">Dowan Kim</h2>
+          <p class="pi-affiliation">Professor, Department of Defense and AI System Engineering<br />Sejong University, Seoul, Republic of Korea</p>
+          <div class="pi-identity-links">
+              <a href="https://scholar.google.com/citations?user=nd1Wk9EAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar profile">
+              <img src="assets/google-scholar-icon.svg" alt="">
               <span>Google Scholar</span>
             </a>
-            <a href="https://orcid.org/0000-0002-4176-2082" target="_blank" rel="noopener" aria-label="ORCID profile">
-              <img src="assets/orcid-icon.png" alt="" />
+              <a href="https://orcid.org/0000-0002-4176-2082" target="_blank" rel="noopener" aria-label="ORCID profile">
+              <img src="assets/orcid-icon.png" alt="">
               <span>ORCID</span>
             </a>
-            <a href="https://sejong.elsevierpure.com/en/persons/dowan-kim/" target="_blank" rel="noopener" aria-label="Elsevier Pure profile">
-              <img src="assets/elsevier-pure-icon.svg" alt="" />
+              <a href="https://sejong.elsevierpure.com/en/persons/dowan-kim/" target="_blank" rel="noopener" aria-label="Elsevier Pure profile">
+              <img src="assets/elsevier-pure-icon.svg" alt="">
               <span>Elsevier Pure</span>
             </a>
           </div>
         </div>
       </section>
 
-      <section class="pi-info-layout">
-        <div class="pi-info-left">
-          <article class="info-panel refined-panel">
-            <h3>Education</h3>
-            <ul class="clean-list">
-              <li>Ph.D. in Electrical and Electronic Engineering, Yonsei University, Korea, 2007</li>
-              <li>M.S. in Electrical and Electronic Engineering, Yonsei University, Korea, 2004</li>
-              <li>B.S. in Electrical and Electronic Engineering, Yonsei University, Korea, 2002</li>
-            </ul>
-          </article>
-
-          <article class="info-panel refined-panel">
-            <h3>Professional Experience</h3>
-            <ul class="clean-list">
-              <li>Professor, Sejong University, Korea, 2025–Present</li>
-              <li>Professor, Hanbat National University, Korea, 2010–2025</li>
-              <li>Research Professor, Yonsei University, Korea, 2009–2010</li>
-              <li>Postdoctoral Researcher, University of California, Berkeley, USA, 2008</li>
-            </ul>
-          </article>
-        </div>
-
-        <article class="info-panel refined-panel awards-panel">
-          <h3>Selected Awards</h3>
-          <ul class="award-timeline refined-awards">
-                        <li><time>2026.07</time><div><strong>최우수논문상 (해군참모총장상)</strong><span>해군과학기술학회</span></div></li>
-            <li><time>2026.04</time><div><strong>우수논문상</strong><span>대한전자공학회 · 대한전기학회</span></div></li>
-<li><time>2025</time><div><strong>Certificate of Outstanding Service</strong><span>IJCAS</span></div></li>
-            <li><time>2018.06</time><div><strong>제 28회 과학기술우수논문상</strong><span>한국과학기술단체총연합회</span></div></li>
-            <li><time>2017</time><div><strong>논문심사자상</strong><span>제어로봇시스템학회</span></div></li>
-            <li><time>2015.12</time><div><strong>IJCAS Academic Activity Award</strong><span>IJCAS</span></div></li>
-            <li><time>2014.12</time><div><strong>IJCAS Academic Activity Award</strong><span>IJCAS</span></div></li>
-            <li><time>2013.12</time><div><strong>IJCAS Academic Activity Award</strong><span>IJCAS</span></div></li>
-            <li><time>2011.05</time><div><strong>Best Paper Award</strong><span>한국퍼지및지능시스템학회</span></div></li>
-            <li><time>2008.11</time><div><strong>젊은 연구자 학술 활동상</strong><span>한국퍼지및지능시스템학회</span></div></li>
-            <li><time>2008.06</time><div><strong>춘강 학술상 본상</strong><span>춘강 한만춘교수 기념사업</span></div></li>
-          </ul>
-        </article>
-      </section>
-
-      <section class="service-strip">
-        <p class="eyebrow small">Academic Service</p>
-        <div class="service-tags">
-          <span>Associate Editor, IJCAS</span>
-          <span>Board Member, Korea Society for Naval Science &amp; Technology</span>
-          <span>Editor, Institute of Control, Robotics, and Systems</span>
-          <span>Editor, KIEE Information and Control</span>
-          <span>Board Member, KIEE Information and Control Division</span>
-        </div>
-      </section>
-
-      <section class="members-section">
-        <div class="section-heading-row simple-heading">
-          <h2 class="block-title">Researchers</h2>
-        </div>
-
-        <div class="researcher-grid refined-researchers">
-          <article class="researcher-card">
-            <img src="assets/je-wook-ryu.jpg" alt="Je Wook Ryu" />
+      <section class="pi-details" aria-label="Principal investigator's academic profile">
+        <details>
+          <summary>Education &amp; Professional Experience</summary>
+          <div class="pi-detail-body pi-history">
             <div>
-              <span class="member-role">Master's Student</span>
+              <h3>Education</h3>
+              <ul class="pi-list">
+                  <li>Ph.D. in Electrical and Electronic Engineering, Yonsei University, Korea, 2007</li>
+                  <li>M.S. in Electrical and Electronic Engineering, Yonsei University, Korea, 2004</li>
+                  <li>B.S. in Electrical and Electronic Engineering, Yonsei University, Korea, 2002</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Professional Experience</h3>
+              <ul class="pi-list">
+                  <li>Professor, Sejong University, Korea, 2025–Present</li>
+                  <li>Professor, Hanbat National University, Korea, 2010–2025</li>
+                  <li>Research Professor, Yonsei University, Korea, 2009–2010</li>
+                  <li>Postdoctoral Researcher, University of California, Berkeley, USA, 2008</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary>Honors &amp; Awards</summary>
+          <div class="pi-detail-body">
+            <ul class="pi-awards-list">
+                <li><time>2026.07</time><div><strong>최우수논문상 (해군참모총장상)</strong><span>해군과학기술학회</span></div></li>
+                <li><time>2026.04</time><div><strong>우수논문상</strong><span>대한전자공학회 · 대한전기학회</span></div></li>
+                <li><time>2025</time><div><strong>Certificate of Outstanding Service</strong><span>IJCAS</span></div></li>
+                <li><time>2018.06</time><div><strong>제 28회 과학기술우수논문상</strong><span>한국과학기술단체총연합회</span></div></li>
+                <li><time>2017</time><div><strong>논문심사자상</strong><span>제어로봇시스템학회</span></div></li>
+                <li><time>2015.12</time><div><strong>IJCAS Academic Activity Award</strong><span>IJCAS</span></div></li>
+                <li><time>2014.12</time><div><strong>IJCAS Academic Activity Award</strong><span>IJCAS</span></div></li>
+                <li><time>2013.12</time><div><strong>IJCAS Academic Activity Award</strong><span>IJCAS</span></div></li>
+                <li><time>2011.05</time><div><strong>Best Paper Award</strong><span>한국퍼지및지능시스템학회</span></div></li>
+                <li><time>2008.11</time><div><strong>젊은 연구자 학술 활동상</strong><span>한국퍼지및지능시스템학회</span></div></li>
+                <li><time>2008.06</time><div><strong>춘강 학술상 본상</strong><span>춘강 한만춘교수 기념사업</span></div></li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Academic Service</summary>
+          <div class="pi-detail-body">
+            <ul class="pi-list">
+                  <li>Associate Editor, IJCAS</li>
+                  <li>Board Member, Korea Society for Naval Science &amp; Technology</li>
+                  <li>Editor, Institute of Control, Robotics, and Systems</li>
+                  <li>Editor, KIEE Information and Control</li>
+                  <li>Board Member, KIEE Information and Control Division</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section class="roster-group" aria-labelledby="postdoc-title">
+        <div class="roster-heading"><h2 id="postdoc-title">Postdoctoral Researchers</h2><span>1</span></div>
+        <div class="roster-grid roster-grid--single">
+          <article class="roster-person">
+            <div class="roster-photo-frame postdoc-photo"><img src="assets/ruban-periyanayagam-antonysamy.webp" alt="Ruban Periyanayagam Antonysamy" loading="lazy" decoding="async" /></div>
+            <h3>Ruban Periyanayagam Antonysamy</h3>
+            <p class="roster-meta">Ph.D., Kunsan National University</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="roster-group" aria-labelledby="phd-title">
+        <div class="roster-heading"><h2 id="phd-title">Ph.D. Students</h2><span>3</span></div>
+        <div class="incoming-summary">
+          <div><h3>Incoming Ph.D. Students</h3><p>Expected to join in Spring 2027</p></div>
+        </div>
+      </section>
+
+      <section class="roster-group" aria-labelledby="masters-title">
+        <div class="roster-heading"><h2 id="masters-title">Master's Students</h2><span>5 <span class="roster-scroll-hint" aria-hidden="true">· →</span></span></div>
+        <div class="roster-grid" tabindex="0" aria-label="Master's students, scroll horizontally on smaller screens">
+            <article class="roster-person">
+              <div class="roster-photo-frame"><img src="assets/je-wook-ryu.jpg" alt="Je Wook Ryu" loading="lazy" decoding="async" /></div>
               <h3>Je Wook Ryu</h3>
-              <p>Admitted in Fall 2025</p>
-              <div class="member-keywords">
-                <span>Data-driven control</span>
-                <span>USV path following</span>
-                <span>Marine autonomy</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="researcher-card">
-            <img src="assets/dong-geon-lee.jpg" alt="Dong Geon Lee" />
-            <div>
-              <span class="member-role">Master's Student</span>
+              <p class="roster-meta">Admitted in Fall 2025</p>
+              <p class="roster-interests">Data-driven control · USV path following · Marine autonomy</p>
+            </article>
+            <article class="roster-person">
+              <div class="roster-photo-frame"><img src="assets/dong-geon-lee.jpg" alt="Dong Geon Lee" loading="lazy" decoding="async" /></div>
               <h3>Dong Geon Lee</h3>
-              <p>Admitted in Spring 2026</p>
-              <div class="member-keywords">
-                <span>Guidance</span>
-                <span>Control</span>
-                <span>Simulation</span>
-                <span>Marine systems</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="researcher-card">
-            <img src="assets/hoon-hee-lee.jpg" alt="Hoon Hee Lee" />
-            <div>
-              <span class="member-role">Master's Student</span>
+              <p class="roster-meta">Admitted in Spring 2026</p>
+              <p class="roster-interests">Guidance &amp; control · Simulation · Marine systems</p>
+            </article>
+            <article class="roster-person">
+              <div class="roster-photo-frame"><img src="assets/hoon-hee-lee.jpg" alt="Hoon Hee Lee" loading="lazy" decoding="async" /></div>
               <h3>Hoon Hee Lee</h3>
-              <p>Admitted in Spring 2026</p>
-              <div class="member-keywords">
-                <span>Sliding-mode control</span>
-                <span>Barrier functions</span>
-                <span>Disturbance rejection</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="researcher-card">
-            <img src="assets/geon-wu-lee.jpg" alt="Geon Wu Lee" />
-            <div>
-              <span class="member-role">Master's Student</span>
+              <p class="roster-meta">Admitted in Spring 2026</p>
+              <p class="roster-interests">Sliding-mode control · Barrier functions · Disturbance rejection</p>
+            </article>
+            <article class="roster-person">
+              <div class="roster-photo-frame"><img src="assets/geon-wu-lee.jpg" alt="Geon Wu Lee" loading="lazy" decoding="async" /></div>
               <h3>Geon Wu Lee</h3>
-              <p>Admitted in Fall 2026</p>
-              <div class="member-keywords">
-                <span>Marine autonomy</span>
-                <span>Simulation</span>
-                <span>Guidance and control</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="researcher-card">
-            <img src="assets/woo-young-kang.jpg" alt="Woo Young Kang" />
-            <div>
-              <span class="member-role">Research Intern</span>
-              <h3>Woo Young Kang</h3>
-              <p>Research Intern</p>
-              <div class="member-keywords">
-                <span>Autonomous systems</span>
-                <span>Simulation</span>
-                <span>Marine robotics</span>
-              </div>
-            </div>
+              <p class="roster-meta">Admitted in Fall 2026</p>
+              <p class="roster-interests">Marine autonomy · Simulation · Guidance and control</p>
+            </article>
+          <article class="roster-person">
+            <div class="incoming-card-frame"><strong>Incoming Master's Student</strong><span>Expected to join in Spring 2027</span></div>
           </article>
         </div>
       </section>
 
-      <section class="track-section">
-        <div class="section-heading-row simple-heading">
-          <h2 class="block-title">Research Tracks</h2>
-        </div>
-
-        <div class="track-grid">
-          <article>
-            <span>01</span>
-            <h3>Control Theory</h3>
-            <ul class="track-keywords">
-              <li>Lyapunov Theory</li>
-              <li>Nonlinear Control</li>
-              <li>Robust / Sliding-Mode Control</li>
-              <li>Sampled-Data Systems</li>
-            </ul>
-          </article>
-          <article>
-            <span>02</span>
-            <h3>Marine Autonomy</h3>
-            <ul class="track-keywords">
-              <li>UUV / USV Guidance</li>
-              <li>Path Following</li>
-              <li>Formation Control</li>
-              <li>Cooperative Missions</li>
-            </ul>
-          </article>
-          <article>
-            <span>03</span>
-            <h3>Autonomy SW</h3>
-            <ul class="track-keywords">
-              <li>MATLAB / Simulink</li>
-              <li>Python / C / C++</li>
-              <li>ROS2</li>
-              <li>Digital-Twin Verification</li>
-            </ul>
-          </article>
-          <article>
-            <span>04</span>
-            <h3>Defense AI</h3>
-            <ul class="track-keywords">
-              <li>Mission Planning</li>
-              <li>World Models</li>
-              <li>Decision Support</li>
-              <li>Distributed Autonomy</li>
-            </ul>
-          </article>
+      <section class="roster-group" aria-labelledby="intern-title">
+        <div class="roster-heading"><h2 id="intern-title">Research Interns</h2><span>1</span></div>
+        <div class="roster-grid roster-grid--single">
+            <article class="roster-person">
+              <div class="roster-photo-frame"><img src="assets/woo-young-kang.jpg" alt="Woo Young Kang" loading="lazy" decoding="async" /></div>
+              <h3>Woo Young Kang</h3>
+              <p class="roster-meta">Research Intern</p>
+              <p class="roster-interests">Autonomous systems · Simulation · Marine robotics</p>
+            </article>
         </div>
       </section>
 
