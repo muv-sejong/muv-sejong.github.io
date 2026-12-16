@@ -47,6 +47,41 @@
 }
   </script>
   <link rel="stylesheet" href="style.css?v=95" />
+  <style>
+    /* Five member counts; scoped to the Members metric grid only. */
+    .metric-grid.compact.member-counts {
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+      max-width: 980px !important;
+      width: 100%;
+      gap: 10px !important;
+    }
+    .metric-grid.compact.member-counts > div {
+      min-width: 0;
+      padding: 14px 10px !important;
+    }
+    .metric-grid.compact.member-counts > div > span {
+      font-size: 10.5px !important;
+      line-height: 1.25 !important;
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 760px) {
+      .members-hero .metric-grid.compact.member-counts {
+        grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+        max-width: 100% !important;
+        gap: 6px !important;
+      }
+      .members-hero .metric-grid.compact.member-counts > div {
+        grid-column: span 2;
+        padding: 9px 7px !important;
+      }
+      .members-hero .metric-grid.compact.member-counts > div:nth-last-child(-n+2) {
+        grid-column: span 3;
+      }
+      .members-hero .metric-grid.compact.member-counts > div > span {
+        font-size: 9px !important;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -75,10 +110,11 @@
         Researchers working across guidance, control, simulation, marine robotics,
         and defense AI.
       </p>
-      <div class="metric-grid compact four-metrics page-metrics">
+      <div class="metric-grid compact member-counts page-metrics">
         <div><strong class="count" data-target="1">0</strong><span>Principal Investigator</span></div>
         <div><strong class="count" data-target="1">0</strong><span>Postdoctoral Researcher</span></div>
-        <div><strong class="count" data-target="4">0</strong><span>Master's Students</span></div>
+        <div><strong class="count" data-target="3">0</strong><span>Ph.D. Students</span></div>
+        <div><strong class="count" data-target="5">0</strong><span>Master's Students</span></div>
         <div><strong class="count" data-target="1">0</strong><span>Research Intern</span></div>
       </div>
     </div>
