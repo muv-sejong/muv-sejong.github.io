@@ -48,59 +48,73 @@
   </script>
   <link rel="stylesheet" href="style.css?v=95" />
   <style>
-    /* Members page only: a compact hero, one PI profile and role-based roster. */
-    .members-hero .member-count-label {
-      margin: 24px 0 0 !important;
-      color: rgba(255,255,255,.78) !important;
-      font-size: 12px !important;
-      font-weight: 700;
-      letter-spacing: .07em;
-    }
-    .members-hero .metric-grid.compact.member-counts {
-      display: grid !important;
-      grid-template-columns: repeat(5, minmax(0,1fr)) !important;
+    /* Five member counts; scoped to the Members metric grid only. */
+    .metric-grid.compact.member-counts {
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+      max-width: 980px !important;
       width: 100%;
-      max-width: 900px !important;
-      gap: 0 !important;
-      margin: 12px 0 0 !important;
-      border-top: 1px solid rgba(255,255,255,.25);
+      gap: 10px !important;
     }
-    .members-hero .member-counts > div {
+    .metric-grid.compact.member-counts > div {
       min-width: 0;
-      padding: 16px 12px 3px !important;
-      background: none !important;
-      border: 0 !important;
-      box-shadow: none !important;
-      backdrop-filter: none !important;
+      padding: 14px 10px !important;
     }
-    .members-hero .member-counts > div::before { content: none !important; }
-    .members-hero .member-counts > div:first-child { padding-left: 0 !important; }
-    .members-hero .member-counts > div + div { border-left: 1px solid rgba(255,255,255,.17) !important; }
-    .members-hero .member-counts strong { font-size: clamp(28px,3vw,44px) !important; color: #fff !important; }
-    .members-hero .member-counts span {
-      font-size: 11px !important;
-      line-height: 1.35 !important;
-      color: rgba(255,255,255,.75) !important;
-      text-transform: none !important;
-      letter-spacing: .01em !important;
+    .metric-grid.compact.member-counts > div > span {
+      font-size: 10.5px !important;
+      line-height: 1.25 !important;
       overflow-wrap: anywhere;
     }
-    .members-roster-v109 {
+    @media (max-width: 760px) {
+      .members-hero .metric-grid.compact.member-counts {
+        grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+        max-width: 100% !important;
+        gap: 6px !important;
+      }
+      .members-hero .metric-grid.compact.member-counts > div {
+        grid-column: span 2;
+        padding: 9px 7px !important;
+      }
+      .members-hero .metric-grid.compact.member-counts > div:nth-last-child(-n+2) {
+        grid-column: span 3;
+      }
+      .members-hero .metric-grid.compact.member-counts > div > span {
+        font-size: 9px !important;
+      }
+    }
+
+    /* Members roster: local layout overrides only. */
+    .members-roster-v110 {
       --roster-line: rgba(255,255,255,.14);
       --roster-text: rgba(255,255,255,.74);
       --roster-accent: #79cdec;
       padding: clamp(54px,6vw,100px) 8vw !important;
       background: #050608;
     }
-    .members-roster-v109 .section-inner { max-width: 1180px; min-width: 0; }
-    .members-roster-v109 .pi-overview {
+    .members-roster-v110 > .section-inner {
+      display: block !important;
+      width: 100% !important;
+      max-width: 1360px !important;
+      min-width: 0;
+      margin: 0 auto !important;
+    }
+    .members-roster-v110 .pi-overview {
       display: grid;
-      grid-template-columns: minmax(170px,235px) minmax(0,1fr);
-      align-items: center;
-      gap: clamp(26px,5vw,68px);
+      grid-template-columns: clamp(170px,20vw,235px) minmax(0,1fr);
+      align-items: start;
+      gap: clamp(24px,3.5vw,50px);
+      width: 100%;
+      min-width: 0;
       padding: 0 0 32px;
     }
-    .members-roster-v109 .pi-photo {
+    .members-roster-v110 .pi-copy {
+      width: 100%;
+      min-width: 0;
+      max-width: none;
+      align-self: start;
+      padding: 0;
+      margin: 0;
+    }
+    .members-roster-v110 .pi-photo {
       display: block;
       width: 100%;
       height: auto;
@@ -108,35 +122,44 @@
       object-fit: contain;
       background: #0c1015;
     }
-    .members-roster-v109 .pi-overview .pi-kicker {
-      margin: 0 0 14px;
+    .members-roster-v110 .pi-overview .pi-kicker {
+      margin: 0 0 14px !important;
       font-size: 12px;
       font-weight: 800;
       letter-spacing: .12em;
       text-transform: uppercase;
-      color: var(--roster-accent);
+      color: var(--roster-accent) !important;
     }
-    .members-roster-v109 .pi-overview h2 {
+    .members-roster-v110 .pi-overview h2 {
       margin: 0 0 12px !important;
+      max-width: none !important;
       font-size: clamp(34px,4.3vw,62px) !important;
       line-height: 1.04 !important;
       letter-spacing: -.035em;
       font-weight: 800;
       text-transform: none !important;
     }
-    .members-roster-v109 .pi-affiliation {
+    .members-roster-v110 .pi-affiliation {
       margin: 0;
+      width: 100% !important;
+      max-width: none !important;
+      word-break: normal;
+      overflow-wrap: normal;
+      white-space: normal;
+      text-wrap: wrap;
       font-size: clamp(15px,1.3vw,18px);
       line-height: 1.6;
       color: var(--roster-text);
     }
-    .members-roster-v109 .pi-identity-links {
+    .members-roster-v110 .pi-identity-links {
       display: flex;
       flex-wrap: wrap;
+      width: 100%;
+      max-width: none;
       gap: 10px 22px;
       margin: 25px 0 0;
     }
-    .members-roster-v109 .pi-identity-links a {
+    .members-roster-v110 .pi-identity-links a {
       color: #f3f5f7;
       display: inline-flex;
       align-items: center;
@@ -146,11 +169,11 @@
       line-height: 1.4;
       text-decoration: none;
     }
-    .members-roster-v109 .pi-identity-links a:hover { color: var(--roster-accent); }
-    .members-roster-v109 .pi-identity-links img { width: 19px; height: 19px; object-fit: contain; }
-    .members-roster-v109 .pi-details { border-top: 1px solid var(--roster-line); margin-bottom: 70px; }
-    .members-roster-v109 .pi-details details { margin: 0; border-bottom: 1px solid var(--roster-line); }
-    .members-roster-v109 .pi-details summary {
+    .members-roster-v110 .pi-identity-links a:hover { color: var(--roster-accent); }
+    .members-roster-v110 .pi-identity-links img { width: 19px; height: 19px; object-fit: contain; }
+    .members-roster-v110 .pi-details { border-top: 1px solid var(--roster-line); margin-bottom: 70px; }
+    .members-roster-v110 .pi-details details { margin: 0; border-bottom: 1px solid var(--roster-line); }
+    .members-roster-v110 .pi-details summary {
       display: flex;
       list-style: none;
       align-items: center;
@@ -164,8 +187,8 @@
       text-transform: none;
       letter-spacing: 0;
     }
-    .members-roster-v109 .pi-details summary::-webkit-details-marker { display: none; }
-    .members-roster-v109 .pi-details summary::after {
+    .members-roster-v110 .pi-details summary::-webkit-details-marker { display: none; }
+    .members-roster-v110 .pi-details summary::after {
       content: "";
       flex: 0 0 8px;
       width: 8px;
@@ -176,34 +199,34 @@
       margin-right: 6px;
       transition: transform .18s;
     }
-    .members-roster-v109 .pi-details details[open] summary::after { transform: rotate(225deg); }
-    .members-roster-v109 .pi-details summary:focus-visible, .members-roster-v109 a:focus-visible, .members-roster-v109 .roster-grid:focus-visible {
+    .members-roster-v110 .pi-details details[open] summary::after { transform: rotate(225deg); }
+    .members-roster-v110 .pi-details summary:focus-visible, .members-roster-v110 a:focus-visible, .members-roster-v110 .roster-grid:focus-visible {
       outline: 2px solid var(--roster-accent);
       outline-offset: 4px;
     }
-    .members-roster-v109 .pi-detail-body { padding: 5px 0 24px; color: var(--roster-text); }
-    .members-roster-v109 .pi-history {
+    .members-roster-v110 .pi-detail-body { padding: 5px 0 24px; color: var(--roster-text); }
+    .members-roster-v110 .pi-history {
       display: grid;
       grid-template-columns: repeat(2,minmax(0,1fr));
       gap: 24px 42px;
     }
-    .members-roster-v109 .pi-history h3 {
+    .members-roster-v110 .pi-history h3 {
       color: var(--roster-accent);
       margin: 0 0 12px;
       font-size: 13px;
       text-transform: uppercase;
       letter-spacing: .06em;
     }
-    .members-roster-v109 .pi-list {
+    .members-roster-v110 .pi-list {
       list-style: none;
       padding: 0;
       margin: 0;
       font-size: 14px;
       line-height: 1.65;
     }
-    .members-roster-v109 .pi-list li { padding: 7px 0; }
-    .members-roster-v109 .pi-awards-list { list-style: none; padding: 0; margin: 0; }
-    .members-roster-v109 .pi-awards-list li {
+    .members-roster-v110 .pi-list li { padding: 7px 0; }
+    .members-roster-v110 .pi-awards-list { list-style: none; padding: 0; margin: 0; }
+    .members-roster-v110 .pi-awards-list li {
       display: grid;
       grid-template-columns: 92px minmax(0,1fr);
       gap: 14px;
@@ -211,12 +234,12 @@
       font-size: 14px;
       line-height: 1.5;
     }
-    .members-roster-v109 .pi-awards-list time { font-size: 13px; color: var(--roster-accent); }
-    .members-roster-v109 .pi-awards-list strong { display: block; color: #f0f3f5; font-size: 14px; }
-    .members-roster-v109 .pi-awards-list span { display: block; margin-top: 3px; color: var(--roster-text); }
-    .members-roster-v109 .roster-group { margin: 0 0 58px; }
-    .members-roster-v109 .roster-group:last-child { margin-bottom: 0; }
-    .members-roster-v109 .roster-heading {
+    .members-roster-v110 .pi-awards-list time { font-size: 13px; color: var(--roster-accent); }
+    .members-roster-v110 .pi-awards-list strong { display: block; color: #f0f3f5; font-size: 14px; }
+    .members-roster-v110 .pi-awards-list span { display: block; margin-top: 3px; color: var(--roster-text); }
+    .members-roster-v110 .roster-group { margin: 0 0 58px; }
+    .members-roster-v110 .roster-group:last-child { margin-bottom: 0; }
+    .members-roster-v110 .roster-heading {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
@@ -225,27 +248,29 @@
       padding: 0 0 14px;
       border-bottom: 1px solid var(--roster-line);
     }
-    .members-roster-v109 .roster-heading h2 {
+    .members-roster-v110 .roster-heading h2 {
       font-size: clamp(24px,2.6vw,37px) !important;
       line-height: 1.13 !important;
       letter-spacing: -.025em !important;
       margin: 0 !important;
       text-transform: uppercase !important;
     }
-    .members-roster-v109 .roster-heading span {
+    .members-roster-v110 .roster-heading span {
       color: var(--roster-text);
       font-size: 13px;
       flex: 0 0 auto;
     }
-    .members-roster-v109 .roster-grid {
+    .members-roster-v110 .roster-grid {
       display: grid;
       grid-template-columns: repeat(5,minmax(0,1fr));
       gap: clamp(14px,2vw,24px);
       align-items: start;
     }
-    .members-roster-v109 .roster-grid--single { grid-template-columns: minmax(0,220px); }
-    .members-roster-v109 .roster-person { min-width: 0; }
-    .members-roster-v109 .roster-photo-frame {
+    .members-roster-v110 .roster-grid--single {
+      grid-template-columns: repeat(5,minmax(0,1fr));
+    }
+    .members-roster-v110 .roster-person { min-width: 0; }
+    .members-roster-v110 .roster-photo-frame {
       display: block;
       position: relative;
       width: 100%;
@@ -253,14 +278,20 @@
       overflow: hidden;
       background: #0c1015;
     }
-    .members-roster-v109 .roster-photo-frame img {
+    .members-roster-v110 .roster-photo-frame > img {
+      position: absolute;
+      inset: 0;
       display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
+      width: 100% !important;
+      height: 100% !important;
+      min-width: 0 !important;
+      max-width: none !important;
+      max-height: none !important;
+      object-fit: cover !important;
+      object-position: center 28% !important;
     }
-    .members-roster-v109 .roster-photo-frame.postdoc-photo { background: #f5f5f5; }
-    .members-roster-v109 .roster-person h3 {
+    .members-roster-v110 .roster-photo-frame.postdoc-photo { background: #f5f5f5; }
+    .members-roster-v110 .roster-person h3 {
       margin: 13px 0 5px !important;
       font-size: clamp(16px,1.5vw,20px) !important;
       font-weight: 750;
@@ -270,44 +301,36 @@
       color: #f4f5f6;
       overflow-wrap: break-word;
     }
-    .members-roster-v109 .roster-meta {
+    .members-roster-v110 .roster-meta {
       font-size: 13px;
       line-height: 1.48;
       margin: 0;
       color: var(--roster-text);
     }
-    .members-roster-v109 .roster-interests {
+    .members-roster-v110 .roster-interests {
       color: rgba(255,255,255,.6);
       font-size: 12px;
       margin: 9px 0 0;
       line-height: 1.55;
       overflow-wrap: anywhere;
     }
-    .members-roster-v109 .incoming-summary {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      padding: 14px 0 18px;
-    }
-    .members-roster-v109 .incoming-summary h3 { margin: 0 0 4px; font-size: 18px; color: #f4f5f6; }
-    .members-roster-v109 .incoming-summary p { margin: 0; font-size: 14px; color: var(--roster-text); }
-    .members-roster-v109 .incoming-card-frame {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      gap: 7px;
-      padding: 16px;
-      aspect-ratio: 4/5;
-      background: linear-gradient(150deg,#111b23,#0a0e12);
+    .members-roster-v110 .roster-placeholder {
+      display: grid;
+      place-items: center;
+      background: linear-gradient(150deg,#142029,#0a1017);
       border: 1px solid var(--roster-line);
-      color: var(--roster-accent);
     }
-    .members-roster-v109 .incoming-card-frame strong { font-size: 15px; line-height: 1.35; }
-    .members-roster-v109 .incoming-card-frame span { font-size: 12px; color: var(--roster-text); }
-    .members-roster-v109 .roster-scroll-hint { display: none; }
+    .members-roster-v110 .roster-placeholder span {
+      font-size: clamp(42px,5vw,66px);
+      line-height: 1;
+      font-family: "Segoe UI Symbol", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+    }
+    .members-roster-v110 .roster-scroll-hint { display: none; }
     @media (max-width: 1020px) {
-      .members-roster-v109 .roster-grid:not(.roster-grid--single) {
+      .members-roster-v110 .roster-grid--single {
+        grid-template-columns: minmax(168px,205px);
+      }
+      .members-roster-v110 .roster-grid:not(.roster-grid--single) {
         grid-template-columns: none;
         grid-auto-flow: column;
         grid-auto-columns: minmax(168px, 205px);
@@ -318,43 +341,27 @@
         overscroll-behavior-x: contain;
         padding: 0 0 12px;
       }
-      .members-roster-v109 .roster-grid:not(.roster-grid--single) .roster-person { scroll-snap-align: start; }
-      .members-roster-v109 .roster-scroll-hint { display: inline; color: var(--roster-accent); font-size: 12px; }
+      .members-roster-v110 .roster-grid:not(.roster-grid--single) .roster-person { scroll-snap-align: start; }
+      .members-roster-v110 .roster-scroll-hint { display: inline; color: var(--roster-accent); font-size: 12px; }
     }
     @media (max-width: 760px) {
-      .members-hero .member-count-label { margin-top: 15px !important; font-size: 10px !important; }
-      .members-hero .metric-grid.compact.member-counts {
-        grid-template-columns: repeat(6,minmax(0,1fr)) !important;
-        gap: 0 !important;
-        max-width: 100% !important;
-      }
-      .members-hero .member-counts > div { grid-column: span 2; padding: 10px 7px !important; }
-      .members-hero .member-counts > div:nth-child(4),
-      .members-hero .member-counts > div:nth-child(5) {
-        grid-column: span 3;
-        border-top: 1px solid rgba(255,255,255,.17) !important;
-      }
-      .members-hero .member-counts > div:nth-child(4) { border-left: 0 !important; padding-left: 0 !important; }
-      .members-hero .member-counts strong { font-size: 27px !important; }
-      .members-hero .member-counts span { font-size: 10px !important; }
-      .members-roster-v109 { padding: 48px 6vw 64px !important; }
-      .members-roster-v109 .pi-overview { grid-template-columns: 112px minmax(0,1fr); gap: 18px; align-items: start; }
-      .members-roster-v109 .pi-overview h2 { font-size: clamp(25px,6.5vw,36px) !important; }
-      .members-roster-v109 .pi-affiliation { font-size: 13px; line-height: 1.5; }
-      .members-roster-v109 .pi-overview .pi-kicker { font-size: 10px; letter-spacing: .04em; margin-bottom: 8px; }
-      .members-roster-v109 .pi-identity-links { margin-top: 16px; gap: 10px 14px; }
-      .members-roster-v109 .pi-identity-links a { font-size: 12px; }
-      .members-roster-v109 .pi-details { margin-bottom: 50px; }
-      .members-roster-v109 .pi-history { grid-template-columns: 1fr; gap: 20px; }
-      .members-roster-v109 .pi-awards-list li { grid-template-columns: 65px minmax(0,1fr); gap: 9px; }
-      .members-roster-v109 .roster-group { margin-bottom: 40px; }
-      .members-roster-v109 .roster-heading h2 { font-size: clamp(22px,5.8vw,31px) !important; }
-      .members-roster-v109 .roster-heading { align-items: center; }
-      .members-roster-v109 .roster-grid--single { grid-template-columns: minmax(0,185px); }
+      .members-roster-v110 { padding: 48px 6vw 64px !important; }
+      .members-roster-v110 .pi-overview { grid-template-columns: 112px minmax(0,1fr); gap: 18px; align-items: start; }
+      .members-roster-v110 .pi-overview h2 { font-size: clamp(25px,6.5vw,36px) !important; }
+      .members-roster-v110 .pi-affiliation { font-size: 13px; line-height: 1.5; }
+      .members-roster-v110 .pi-overview .pi-kicker { font-size: 10px; letter-spacing: .04em; margin-bottom: 8px !important; }
+      .members-roster-v110 .pi-identity-links { margin-top: 16px; gap: 10px 14px; }
+      .members-roster-v110 .pi-identity-links a { font-size: 12px; }
+      .members-roster-v110 .pi-details { margin-bottom: 50px; }
+      .members-roster-v110 .pi-history { grid-template-columns: 1fr; gap: 20px; }
+      .members-roster-v110 .pi-awards-list li { grid-template-columns: 65px minmax(0,1fr); gap: 9px; }
+      .members-roster-v110 .roster-group { margin-bottom: 40px; }
+      .members-roster-v110 .roster-heading h2 { font-size: clamp(22px,5.8vw,31px) !important; }
+      .members-roster-v110 .roster-heading { align-items: center; }
     }
     @media (max-width: 350px) {
-      .members-roster-v109 .pi-overview { grid-template-columns: 92px minmax(0,1fr); gap: 13px; }
-      .members-roster-v109 .roster-heading span { font-size: 11px; }
+      .members-roster-v110 .pi-overview { grid-template-columns: 92px minmax(0,1fr); gap: 13px; }
+      .members-roster-v110 .roster-heading span { font-size: 11px; }
     }
   </style>
 </head>
@@ -381,7 +388,6 @@
     <div class="page-hero-content">
       <p class="eyebrow">Members</p>
       <h1>PEOPLE BEHIND MARINE AUTONOMY.</h1>
-      <p class="member-count-label">Spring 2027 membership, including incoming students</p>
       <div class="metric-grid compact member-counts page-metrics">
         <div><strong class="count" data-target="1">0</strong><span>Principal Investigator</span></div>
         <div><strong class="count" data-target="1">0</strong><span>Postdoctoral Researcher</span></div>
@@ -392,12 +398,12 @@
     </div>
   </section>
 
-  <section class="content-section members-roster-v109">
+  <section class="content-section members-roster-v110">
     <div class="section-inner">
 
       <section class="pi-overview" aria-labelledby="pi-name">
         <img class="pi-photo" src="assets/prof-dowan-kim.png" alt="Dowan Kim" decoding="async" />
-        <div>
+        <div class="pi-copy">
           <p class="pi-kicker">Principal Investigator</p>
           <h2 id="pi-name">Dowan Kim</h2>
           <p class="pi-affiliation">Professor, Department of Defense and AI System Engineering<br />Sejong University, Seoul, Republic of Korea</p>
@@ -477,7 +483,7 @@
         <div class="roster-heading"><h2 id="postdoc-title">Postdoctoral Researchers</h2><span>1</span></div>
         <div class="roster-grid roster-grid--single">
           <article class="roster-person">
-            <div class="roster-photo-frame postdoc-photo"><img src="assets/ruban-periyanayagam-antonysamy.webp" alt="Ruban Periyanayagam Antonysamy" loading="lazy" decoding="async" /></div>
+            <div class="roster-photo-frame postdoc-photo"><img src="assets/ruban-periyanayagam-antonysamy.png" alt="Ruban Periyanayagam Antonysamy" loading="lazy" decoding="async" /></div>
             <h3>Ruban Periyanayagam Antonysamy</h3>
             <p class="roster-meta">Ph.D., Kunsan National University</p>
           </article>
@@ -485,9 +491,23 @@
       </section>
 
       <section class="roster-group" aria-labelledby="phd-title">
-        <div class="roster-heading"><h2 id="phd-title">Ph.D. Students</h2><span>3</span></div>
-        <div class="incoming-summary">
-          <div><h3>Incoming Ph.D. Students</h3><p>Expected to join in Spring 2027</p></div>
+        <div class="roster-heading"><h2 id="phd-title">Ph.D. Students</h2><span>3 <span class="roster-scroll-hint" aria-hidden="true">· →</span></span></div>
+        <div class="roster-grid" tabindex="0" aria-label="Ph.D. students, scroll horizontally on smaller screens">
+          <article class="roster-person">
+            <div class="roster-photo-frame roster-placeholder" aria-hidden="true"><span>&#128100;</span></div>
+            <h3>Incoming Ph.D. Student</h3>
+            <p class="roster-meta">Expected to join in Spring 2027</p>
+          </article>
+          <article class="roster-person">
+            <div class="roster-photo-frame roster-placeholder" aria-hidden="true"><span>&#128100;</span></div>
+            <h3>Incoming Ph.D. Student</h3>
+            <p class="roster-meta">Expected to join in Spring 2027</p>
+          </article>
+          <article class="roster-person">
+            <div class="roster-photo-frame roster-placeholder" aria-hidden="true"><span>&#128100;</span></div>
+            <h3>Incoming Ph.D. Student</h3>
+            <p class="roster-meta">Expected to join in Spring 2027</p>
+          </article>
         </div>
       </section>
 
@@ -519,7 +539,9 @@
               <p class="roster-interests">Marine autonomy · Simulation · Guidance and control</p>
             </article>
           <article class="roster-person">
-            <div class="incoming-card-frame"><strong>Incoming Master's Student</strong><span>Expected to join in Spring 2027</span></div>
+            <div class="roster-photo-frame roster-placeholder" aria-hidden="true"><span>&#128100;</span></div>
+            <h3>Incoming Master's Student</h3>
+            <p class="roster-meta">Expected to join in Spring 2027</p>
           </article>
         </div>
       </section>
