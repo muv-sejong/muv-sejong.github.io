@@ -249,8 +249,24 @@
       border-top: 1px solid rgba(255,255,255,.075);
       min-width: 0;
     }
-    .members-roster-v110 .pi-history .pi-education-list li {
-      grid-template-columns: 52px minmax(0,1fr);
+    .members-roster-v110 .pi-education-context strong {
+      display: block;
+      color: #f0f3f5;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .members-roster-v110 .pi-education-degrees {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 11px;
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5 !important;
+      color: var(--roster-text);
+    }
+    .members-roster-v110 .pi-education-degrees > span {
+      white-space: nowrap;
     }
     .members-roster-v110 .pi-history time,
     .members-roster-v110 .pi-awards-list time {
@@ -263,54 +279,108 @@
       min-width: 0;
       overflow-wrap: break-word;
     }
-    .members-roster-v110 .pi-awards-list {
-      display: grid;
-      grid-template-columns: repeat(2,minmax(0,1fr));
-      column-gap: 40px;
-      row-gap: 0;
+    /* Awards and academic service: one record per row, aligned columns. */
+    .members-roster-v110 .pi-awards-list,
+    .members-roster-v110 .pi-service-list {
+      display: block;
+      width: 100%;
     }
     .members-roster-v110 .pi-awards-list li {
       display: grid;
-      grid-template-columns: 67px minmax(0,1fr);
+      grid-template-columns: 85px minmax(0,1fr);
       align-items: baseline;
-      gap: 10px;
-      padding: 10px 0;
+      gap: 18px;
+      padding: 9px 0;
       border-bottom: 1px solid rgba(255,255,255,.075);
       min-width: 0;
       font-size: 14px;
       line-height: 1.5;
+    }
+    .members-roster-v110 .pi-awards-list li > div {
+      display: grid;
+      grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+      gap: 18px 30px;
+      align-items: baseline;
+      min-width: 0;
     }
     .members-roster-v110 .pi-awards-list strong {
       display: block;
       color: #f0f3f5;
       font-size: 14px;
       font-weight: 650;
+      min-width: 0;
     }
     .members-roster-v110 .pi-awards-list span {
       display: block;
-      margin-top: 3px;
+      margin: 0;
       color: var(--roster-text);
       font-size: 13px;
-    }
-    .members-roster-v110 .pi-service-list {
-      display: grid;
-      grid-template-columns: repeat(2,minmax(0,1fr));
-      column-gap: 40px;
-      row-gap: 0;
+      min-width: 0;
     }
     .members-roster-v110 .pi-service-list li {
-      padding: 10px 0;
+      display: grid;
+      grid-template-columns: 155px minmax(0,1fr);
+      align-items: baseline;
+      gap: 18px;
+      padding: 9px 0;
       border-bottom: 1px solid rgba(255,255,255,.075);
       min-width: 0;
+      line-height: 1.5;
     }
     .members-roster-v110 .pi-service-list strong {
       display: block;
-      color: #f0f3f5;
+      color: var(--roster-accent);
       font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 2px;
+      font-weight: 650;
+      margin: 0;
     }
-    .members-roster-v110 .pi-service-list span { color: var(--roster-text); }
+    .members-roster-v110 .pi-service-list span {
+      color: #f0f3f5;
+      min-width: 0;
+      font-size: 14px;
+    }
+    .members-roster-v110 .pi-service-org {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) 110px;
+      gap: 2px 18px;
+      align-items: baseline;
+      min-width: 0;
+    }
+    .members-roster-v110 .pi-service-org .pi-service-period {
+      font-variant-numeric: tabular-nums;
+      color: var(--roster-text);
+      font-size: 12px;
+      white-space: nowrap;
+      text-align: right;
+    }
+    @media (max-width: 899px) {
+      .members-roster-v110 .pi-service-org {
+        grid-template-columns: minmax(0,1fr);
+      }
+      .members-roster-v110 .pi-service-org .pi-service-period {
+        text-align: left;
+      }
+    }
+    @media (max-width: 899px) {
+      .members-roster-v110 .pi-awards-list li > div {
+        grid-template-columns: minmax(0,1fr);
+        gap: 2px;
+      }
+      .members-roster-v110 .pi-service-list li {
+        grid-template-columns: 120px minmax(0,1fr);
+        gap: 12px;
+      }
+    }
+    @media (max-width: 480px) {
+      .members-roster-v110 .pi-awards-list li { padding: 8px 0; }
+      .members-roster-v110 .pi-service-list li {
+        grid-template-columns: 100px minmax(0,1fr);
+        gap: 10px;
+        padding: 8px 0;
+      }
+      .members-roster-v110 .pi-service-list strong,
+      .members-roster-v110 .pi-service-list span { font-size: 13px; }
+    }
     /* The three disclosure controls share one horizontal row on desktop.
        Native details elements remain the mobile and no-JavaScript fallback. */
     @media (min-width: 900px) {
@@ -378,13 +448,10 @@
       }
     }
     @media (max-width: 899px) {
-      .members-roster-v110 .pi-history,
-      .members-roster-v110 .pi-awards-list,
-      .members-roster-v110 .pi-service-list {
+      .members-roster-v110 .pi-history {
         grid-template-columns: minmax(0,1fr);
-        gap: 0;
+        gap: 22px;
       }
-      .members-roster-v110 .pi-history { gap: 22px; }
     }
     .members-roster-v110 .roster-group { margin: 0 0 58px; }
     .members-roster-v110 .roster-group:last-child { margin-bottom: 0; }
@@ -584,12 +651,12 @@
           <div class="pi-detail-body pi-history">
             <div>
               <h3>Education</h3>
-              <p class="pi-education-context">Electrical and Electronic Engineering · Yonsei University, Korea</p>
-              <ul class="pi-list pi-education-list">
-                <li><time datetime="2007">2007</time><span>Ph.D.</span></li>
-                <li><time datetime="2004">2004</time><span>M.S.</span></li>
-                <li><time datetime="2002">2002</time><span>B.S.</span></li>
-              </ul>
+              <p class="pi-education-context"><strong>Yonsei University, Korea</strong>Electrical and Electronic Engineering</p>
+              <p class="pi-education-degrees">
+                <span>Ph.D. (<time datetime="2007">2007</time>)</span>
+                <span>M.S. (<time datetime="2004">2004</time>)</span>
+                <span>B.S. (<time datetime="2002">2002</time>)</span>
+              </p>
             </div>
             <div>
               <h3>Professional Experience</h3>
@@ -598,6 +665,7 @@
                 <li><time>2010–2025</time><span>Professor, Hanbat National University, Korea</span></li>
                 <li><time>2009–2010</time><span>Research Professor, Yonsei University, Korea</span></li>
                 <li><time datetime="2008">2008</time><span>Postdoctoral Researcher, University of California, Berkeley, USA</span></li>
+                <li><time>2007–2009</time><span>Researcher, Engineering Research Institute, Yonsei University, Korea</span></li>
               </ul>
             </div>
           </div>
@@ -617,6 +685,8 @@
                 <li><time>2011.05</time><div><strong>Best Paper Award</strong><span>한국퍼지및지능시스템학회</span></div></li>
                 <li><time>2008.11</time><div><strong>젊은 연구자 학술 활동상</strong><span>한국퍼지및지능시스템학회</span></div></li>
                 <li><time>2008.06</time><div><strong>춘강 학술상 본상</strong><span>춘강 한만춘교수 기념사업</span></div></li>
+                <li><time>2006</time><div><strong>Best Paper Award</strong><span>Korean Institute of Electrical Engineers</span></div></li>
+                <li><time>2005</time><div><strong>Best Presentation Award</strong><span>Korea Fuzzy Logic &amp; Intelligent System Society</span></div></li>
             </ul>
           </div>
         </details>
@@ -624,11 +694,13 @@
           <summary>Academic Service</summary>
           <div class="pi-detail-body">
             <ul class="pi-list pi-service-list">
-              <li><strong>Associate Editor</strong><span>IJCAS</span></li>
-              <li><strong>Board Member</strong><span>Korea Society for Naval Science &amp; Technology</span></li>
-              <li><strong>Editor</strong><span>Institute of Control, Robotics, and Systems</span></li>
-              <li><strong>Editor</strong><span>KIEE Information and Control</span></li>
-              <li><strong>Board Member</strong><span>KIEE Information and Control Division</span></li>
+              <li><strong>Board Member</strong><div class="pi-service-org"><span>Korea Society for Naval Science &amp; Technology</span><span class="pi-service-period">2026–Present</span></div></li>
+              <li><strong>Board Member</strong><div class="pi-service-org"><span>KIEE Information and Control Division</span><span class="pi-service-period">2013–Present</span></div></li>
+              <li><strong>Editor, Council Member</strong><div class="pi-service-org"><span>Institute of Control, Robotics, and Systems</span><span class="pi-service-period">2013–Present</span></div></li>
+              <li><strong>Editor, Council Member</strong><div class="pi-service-org"><span>KIEE Information and Control</span><span class="pi-service-period">2013–Present</span></div></li>
+              <li><strong>Associate Editor</strong><div class="pi-service-org"><span>International Journal of Control, Automation, and Systems (IJCAS)</span><span class="pi-service-period">2013–2025</span></div></li>
+              <li><strong>Editor</strong><div class="pi-service-org"><span>Mathematical Problems in Engineering</span><span class="pi-service-period">2014–2016</span></div></li>
+              <li><strong>Associate Editor</strong><div class="pi-service-org"><span>The Scientific World Journal</span><span class="pi-service-period">2013</span></div></li>
             </ul>
           </div>
         </details>
