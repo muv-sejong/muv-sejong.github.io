@@ -18,6 +18,91 @@
   <meta name="twitter:title" content="Publications | Dowan Kim | MUV Lab | Sejong University" />
   <meta name="twitter:description" content="Selected publications by Prof. Dowan Kim and MUV Lab in nonlinear control, fuzzy systems, sampled-data control, marine autonomy, AUV/UUV/USV guidance, and path following." />
   <link rel="stylesheet" href="style.css?v=94" />
+
+<style>
+/* v116: Publications-only styling. Shared styles and other pages remain intact. */
+.publications-v116{background:linear-gradient(180deg,#080a0d,#050505 40%,#030507);padding-top:clamp(48px,6vw,90px);padding-bottom:clamp(52px,7vw,105px)}
+.publications-v116 .section-inner{max-width:1320px}
+.publications-v116 .pv-section{margin:0 0 clamp(48px,6vw,80px);min-width:0}
+.publications-v116 .pv-section:last-child{margin-bottom:0}
+.publications-v116 .pv-heading{margin:0 0 21px;color:#f5f7fa;font-size:clamp(24px,3vw,39px);font-weight:780;letter-spacing:-.038em;line-height:1.15;text-transform:none}
+.publications-v116 .pv-year-group{display:grid;grid-template-columns:86px minmax(0,1fr);gap:22px;border-top:1px solid rgba(255,255,255,.20);min-width:0}
+.publications-v116 .pv-year{margin:19px 0 0;font-size:clamp(20px,2vw,26px);font-weight:750;letter-spacing:-.04em;color:#8fc6ef;line-height:1.25;text-transform:none}
+.publications-v116 .pv-list{min-width:0}
+.publications-v116 .pv-paper{display:grid;grid-template-columns:minmax(170px,0.29fr) minmax(0,1fr) 50px;gap:20px;align-items:start;padding:17px 0;border-bottom:1px solid rgba(255,255,255,.10);min-width:0}
+.publications-v116 .pv-year-group .pv-paper:last-child{border-bottom:0}
+.publications-v116 .pv-year-group:last-child{border-bottom:1px solid rgba(255,255,255,.20)}
+.publications-v116 .pv-venue{min-width:0;line-height:1.38}
+.publications-v116 .pv-venue span{display:block;color:#a9cbe4;font-weight:660;font-size:14px;overflow-wrap:break-word}
+.publications-v116 .pv-venue small{display:block;margin-top:5px;color:#a2a9b2;font-size:12px;line-height:1.4}
+.publications-v116 .pv-paper-text{min-width:0}
+.publications-v116 .pv-paper-text h3{margin:0 0 5px;color:#eff2f6;font-size:clamp(15px,1.25vw,18px);font-weight:620;letter-spacing:0;line-height:1.45;text-transform:none;overflow-wrap:break-word;text-wrap:pretty}
+.publications-v116 .pv-paper-text h3 a{color:inherit;text-decoration:none}
+.publications-v116 .pv-paper-text h3 a:hover{color:#9fd2f8}
+.publications-v116 .pv-paper-text p{margin:0;color:#a7aeb7;font-size:13px;line-height:1.4}
+.publications-v116 .pv-doi{align-self:start;justify-self:end;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;color:#90c6ed;font-size:11px;font-weight:750;text-decoration:none;letter-spacing:.02em;border-bottom:1px solid transparent;padding:3px 0}
+.publications-v116 .pv-doi:hover{border-color:#90c6ed}
+.publications-v116 a:focus-visible,.publications-v116 summary:focus-visible{outline:2px solid #8fc6ef;outline-offset:4px}
+.publications-v116 .pv-earlier{border-top:1px solid rgba(255,255,255,.20)}
+.publications-v116 .pv-earlier .pv-paper{grid-template-columns:minmax(200px,0.32fr) minmax(0,1fr) 50px}
+.publications-v116 .pv-events{border-top:1px solid rgba(255,255,255,.20)}
+.publications-v116 .pv-conf-details,.publications-v116 .pv-event-static{border-bottom:1px solid rgba(255,255,255,.12)}
+.publications-v116 .pv-event{display:grid;grid-template-columns:86px minmax(0,1fr) 78px 17px;gap:22px;align-items:center;padding:18px 0;min-width:0;list-style:none}
+.publications-v116 .pv-event::-webkit-details-marker{display:none}
+.publications-v116 .pv-conf-details summary{cursor:pointer}
+.publications-v116 .pv-event time{font-size:14px;color:#9cc7e7;font-weight:700;white-space:nowrap}
+.publications-v116 .pv-event-name{font-size:clamp(15px,1.35vw,18px);color:#f0f3f6;font-weight:600;line-height:1.4}
+.publications-v116 .pv-event-count{color:#aeb7c4;font-size:13px;font-weight:600;text-align:right;white-space:nowrap}
+.publications-v116 .pv-chevron{justify-self:end;width:8px;height:8px;border-right:1.5px solid #a9cbe4;border-bottom:1.5px solid #a9cbe4;transform:rotate(45deg);margin-right:3px;margin-bottom:4px}
+.publications-v116 .pv-conf-details[open] .pv-chevron{transform:rotate(225deg);margin-bottom:-4px}
+.publications-v116 .pv-event-papers{margin:0 0 14px 108px;padding:0 0 0 17px;color:#dce2e9;font-size:14px;line-height:1.55}
+.publications-v116 .pv-event-papers li{padding:5px 0 9px}
+.publications-v116 .pv-event-papers small{display:block;color:#a7aeb7;font-size:12px;margin-top:3px}
+.publications-v116 .pv-profiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.publications-v116 .pv-profiles a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 13px;border:1px solid rgba(255,255,255,.18);color:#eef3fa;font-size:14px;font-weight:650;text-decoration:none;min-width:0;line-height:1.3;background:rgba(255,255,255,.025)}
+.publications-v116 .pv-profiles a:hover{border-color:#8fc6ef;color:#a9d5f7}
+.publications-v116 .pv-profiles a span{color:#8fc6ef;flex:none}
+@media(max-width:900px){
+.publications-v116 .pv-year-group{grid-template-columns:65px minmax(0,1fr);gap:17px}
+.publications-v116 .pv-paper{grid-template-columns:minmax(120px,.32fr) minmax(0,1fr) 36px;gap:13px}
+.publications-v116 .pv-earlier .pv-paper{grid-template-columns:minmax(150px,.34fr) minmax(0,1fr) 36px}
+.publications-v116 .pv-profiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.publications-v116 .pv-event{grid-template-columns:65px minmax(0,1fr) 65px 12px;gap:14px}
+.publications-v116 .pv-event-papers{margin-left:79px}
+}
+@media(max-width:640px){
+.publications-v116 .pv-heading{font-size:24px;margin-bottom:15px}
+.publications-v116 .pv-year-group{display:block;padding-top:12px}
+.publications-v116 .pv-year{margin:0 0 2px;font-size:21px}
+.publications-v116 .pv-paper,.publications-v116 .pv-earlier .pv-paper{grid-template-columns:minmax(0,1fr) 39px;gap:7px 10px;padding:13px 0}
+.publications-v116 .pv-venue{grid-column:1;grid-row:1}
+.publications-v116 .pv-venue span{font-size:12px}
+.publications-v116 .pv-venue small{font-size:11px;margin-top:3px}
+.publications-v116 .pv-paper-text{grid-column:1 / -1;grid-row:2}
+.publications-v116 .pv-paper-text h3{font-size:16px;line-height:1.43;margin-bottom:5px}
+.publications-v116 .pv-paper-text p{font-size:12px}
+.publications-v116 .pv-doi,.publications-v116 .pv-doi-empty{grid-column:2;grid-row:1;align-self:start}
+.publications-v116 .pv-event{grid-template-columns:minmax(0,1fr) auto 12px;gap:5px 10px;padding:14px 0}
+.publications-v116 .pv-event time{grid-column:1;grid-row:1;font-size:12px}
+.publications-v116 .pv-event-name{grid-column:1;grid-row:2;font-size:15px}
+.publications-v116 .pv-event-count{grid-column:2;grid-row:2;font-size:12px}
+.publications-v116 .pv-event .pv-chevron{grid-column:3;grid-row:2}
+.publications-v116 .pv-event-papers{margin-left:0;font-size:13px;padding-left:16px}
+.publications-v116 .pv-profiles{gap:8px}
+.publications-v116 .pv-profiles a{font-size:12px;padding:12px 10px}
+}
+
+/* v118: Conference years follow the journal list layout. */
+.publications-v116 .pv-yearly-events{border-top:0}
+.publications-v116 .pv-yearly-events .pv-year-total{display:block;margin-top:5px;font-size:12px;color:#aeb7c4;font-weight:600;letter-spacing:0;line-height:1.4;white-space:nowrap}
+.publications-v116 .pv-yearly-events .pv-conf-details:last-child{border-bottom:0}
+.publications-v116 .pv-yearly-events .pv-event-name{min-width:0;overflow-wrap:break-word}
+.publications-v116 .pv-yearly-events .pv-event-papers li{overflow-wrap:break-word;word-break:keep-all}
+@media(max-width:640px){
+.publications-v116 .pv-yearly-events .pv-year{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.publications-v116 .pv-yearly-events .pv-year-total{margin-top:0}
+}
+</style>
 </head>
 <body>
 
@@ -42,234 +127,188 @@
     <div class="page-hero-content">
       <p class="eyebrow">Publications</p>
       <h1>RESEARCH RECORD IN CONTROL AND MARINE AUTONOMY.</h1>
-      <p>Publications connect nonlinear control theory, fuzzy/LPV systems, data-driven control, and autonomous marine system applications.</p>
       <div class="metric-grid compact page-metrics">
-        <div><strong class="count" data-target="164">164+</strong><span>Total Published Papers</span></div>
-        <div><strong class="count" data-target="46">46+</strong><span>SCIE Papers</span></div>
+        <div><strong class="count" data-target="174">174+</strong><span>Total Published Papers</span></div>
+        <div><strong class="count" data-target="47">47+</strong><span>SCIE Papers</span></div>
         <div><strong class="count" data-target="10">10+</strong><span>Papers in Progress</span></div>
       </div>
     </div>
   </section>
 
-  <section class="content-section publications-v53">
+  <section class="content-section publications-v116">
     <div class="section-inner">
-
-      <section class="pub-section-head">
-        <p class="eyebrow small">Publication Identity</p>
-        <h2>Control Theory Translated into Marine Autonomy.</h2>
+      <section class="pv-section" aria-labelledby="recent-journals">
+        <h2 class="pv-heading" id="recent-journals">Recent Journal Publications</h2>
+        <div class="pv-year-group"><h3 class="pv-year">2027</h3><div class="pv-list"><article class="pv-paper">
+        <div class="pv-venue"><span>Mathematics and Computers in Simulation</span><small>Vol. 253</small></div>
+        <div class="pv-paper-text"><h3><a href="https://doi.org/10.1016/j.matcom.2026.11.023" target="_blank" rel="noopener">Hybrid dynamic compensation for Lyapunov residual recovery under magnitude- and rate-limited actuation</a></h3><p>D. Kim</p></div>
+        <a class="pv-doi" href="https://doi.org/10.1016/j.matcom.2026.11.023" target="_blank" rel="noopener" aria-label="Open article: Hybrid dynamic compensation for Lyapunov residual recovery under magnitude- and rate-limited actuation">DOI <span aria-hidden="true">↗</span></a>
+      </article></div></div><div class="pv-year-group"><h3 class="pv-year">2026</h3><div class="pv-list"><article class="pv-paper">
+        <div class="pv-venue"><span>Mathematics and Computers in Simulation</span><small>Vol. 248, pp. 302–310</small></div>
+        <div class="pv-paper-text"><h3><a href="https://doi.org/10.1016/j.matcom.2026.04.025" target="_blank" rel="noopener">Finite-time residual compensation for control-affine nonlinear systems under input saturation and unmatched disturbances</a></h3><p>D. Kim</p></div>
+        <a class="pv-doi" href="https://doi.org/10.1016/j.matcom.2026.04.025" target="_blank" rel="noopener" aria-label="Open article: Finite-time residual compensation for control-affine nonlinear systems under input saturation and unmatched disturbances">DOI <span aria-hidden="true">↗</span></a>
+      </article><article class="pv-paper">
+        <div class="pv-venue"><span>Journal of Electrical Engineering &amp; Technology</span></div>
+        <div class="pv-paper-text"><h3><a href="https://doi.org/10.1007/s42835-026-02837-2" target="_blank" rel="noopener">Data-driven path-following control of discrete-time unmanned surface vehicles</a></h3><p>J. W. Ryu and D. Kim</p></div>
+        <a class="pv-doi" href="https://doi.org/10.1007/s42835-026-02837-2" target="_blank" rel="noopener" aria-label="Open article: Data-driven path-following control of discrete-time unmanned surface vehicles">DOI <span aria-hidden="true">↗</span></a>
+      </article><article class="pv-paper">
+        <div class="pv-venue"><span>Journal of Electrical Engineering &amp; Technology</span></div>
+        <div class="pv-paper-text"><h3><a href="https://doi.org/10.1007/s42835-026-02829-2" target="_blank" rel="noopener">Design of barrier function-based sliding mode controller for hybrid aerial underwater unmanned vehicles with model uncertainty and disturbance</a></h3><p>H. H. Lee and D. Kim</p></div>
+        <a class="pv-doi" href="https://doi.org/10.1007/s42835-026-02829-2" target="_blank" rel="noopener" aria-label="Open article: Design of barrier function-based sliding mode controller for hybrid aerial underwater unmanned vehicles with model uncertainty and disturbance">DOI <span aria-hidden="true">↗</span></a>
+      </article><article class="pv-paper">
+        <div class="pv-venue"><span>Scientific Reports</span><small>Vol. 16, Art. 1718</small></div>
+        <div class="pv-paper-text"><h3><a href="https://doi.org/10.1038/s41598-025-31357-8" target="_blank" rel="noopener">Data-driven path-following control for unmanned surface vehicles</a></h3><p>J. W. Ryu, S. Han, and D. Kim</p></div>
+        <a class="pv-doi" href="https://doi.org/10.1038/s41598-025-31357-8" target="_blank" rel="noopener" aria-label="Open article: Data-driven path-following control for unmanned surface vehicles">DOI <span aria-hidden="true">↗</span></a>
+      </article><article class="pv-paper">
+        <div class="pv-venue"><span>Transactions of the Korean Institute of Electrical Engineers</span><small>Vol. 75, no. 3, pp. 615–623 · Domestic journal</small></div>
+        <div class="pv-paper-text"><h3><a href="https://doi.org/10.5370/KIEE.2026.75.3.615" target="_blank" rel="noopener">Barrier-function-based adaptive sliding mode control for path following of USV with unknown disturbance</a></h3><p>H. H. Lee and D. Kim</p></div>
+        <a class="pv-doi" href="https://doi.org/10.5370/KIEE.2026.75.3.615" target="_blank" rel="noopener" aria-label="Open article: Barrier-function-based adaptive sliding mode control for path following of USV with unknown disturbance">DOI <span aria-hidden="true">↗</span></a>
+      </article></div></div><div class="pv-year-group"><h3 class="pv-year">2025</h3><div class="pv-list"><article class="pv-paper">
+        <div class="pv-venue"><span>Ocean Engineering</span><small>Vol. 317, Art. 119966</small></div>
+        <div class="pv-paper-text"><h3><a href="https://doi.org/10.1016/j.oceaneng.2024.119966" target="_blank" rel="noopener">Three-dimensional path-following control of nonlinear autonomous underwater vehicles with actuator saturation</a></h3><p>M. H. Kim, D. Lee, and D. W. Kim</p></div>
+        <a class="pv-doi" href="https://doi.org/10.1016/j.oceaneng.2024.119966" target="_blank" rel="noopener" aria-label="Open article: Three-dimensional path-following control of nonlinear autonomous underwater vehicles with actuator saturation">DOI <span aria-hidden="true">↗</span></a>
+      </article><article class="pv-paper">
+        <div class="pv-venue"><span>Applied Mathematics and Computation</span><small>Vol. 487, Art. 129079</small></div>
+        <div class="pv-paper-text"><h3><a href="https://doi.org/10.1016/j.amc.2024.129079" target="_blank" rel="noopener">Relaxed conditions for parameterized linear matrix inequality in the form of nested fuzzy summations</a></h3><p>D. W. Kim and D. Lee</p></div>
+        <a class="pv-doi" href="https://doi.org/10.1016/j.amc.2024.129079" target="_blank" rel="noopener" aria-label="Open article: Relaxed conditions for parameterized linear matrix inequality in the form of nested fuzzy summations">DOI <span aria-hidden="true">↗</span></a>
+      </article></div></div><div class="pv-year-group"><h3 class="pv-year">2024</h3><div class="pv-list"><article class="pv-paper">
+        <div class="pv-venue"><span>IEEE Transactions on Fuzzy Systems</span><small>Vol. 32, no. 3, pp. 1608–1612</small></div>
+        <div class="pv-paper-text"><h3><a href="https://doi.org/10.1109/TFUZZ.2023.3315290" target="_blank" rel="noopener">Relaxed conditions for parameterized linear matrix inequality in the form of double fuzzy summation</a></h3><p>D. W. Kim and D. Lee</p></div>
+        <a class="pv-doi" href="https://doi.org/10.1109/TFUZZ.2023.3315290" target="_blank" rel="noopener" aria-label="Open article: Relaxed conditions for parameterized linear matrix inequality in the form of double fuzzy summation">DOI <span aria-hidden="true">↗</span></a>
+      </article><article class="pv-paper">
+        <div class="pv-venue"><span>Fuzzy Sets and Systems</span><small>Vol. 497, Art. 109113</small></div>
+        <div class="pv-paper-text"><h3><a href="https://doi.org/10.1016/j.fss.2024.109113" target="_blank" rel="noopener">On the local quadratic stability of T-S fuzzy systems in the vicinity of the origin</a></h3><p>D. Lee and D. W. Kim</p></div>
+        <a class="pv-doi" href="https://doi.org/10.1016/j.fss.2024.109113" target="_blank" rel="noopener" aria-label="Open article: On the local quadratic stability of T-S fuzzy systems in the vicinity of the origin">DOI <span aria-hidden="true">↗</span></a>
+      </article><article class="pv-paper">
+        <div class="pv-venue"><span>Information Sciences</span><small>Vol. 681, Art. 121236</small></div>
+        <div class="pv-paper-text"><h3><a href="https://doi.org/10.1016/j.ins.2024.121236" target="_blank" rel="noopener">Harnessing membership function dynamics for stability analysis of T-S fuzzy systems</a></h3><p>D. Lee and D. W. Kim</p></div>
+        <a class="pv-doi" href="https://doi.org/10.1016/j.ins.2024.121236" target="_blank" rel="noopener" aria-label="Open article: Harnessing membership function dynamics for stability analysis of T-S fuzzy systems">DOI <span aria-hidden="true">↗</span></a>
+      </article></div></div>
       </section>
 
-      <section class="pub-identity-grid">
-        <article>
-          <span>01</span>
-          <h3>Control Theory Foundations</h3>
-          <p>Nonlinear control · sampled-data systems · input saturation · Lyapunov methods · residual compensation</p>
-        </article>
-        <article>
-          <span>02</span>
-          <h3>Fuzzy / LPV / LMI Systems</h3>
-          <p>T-S fuzzy systems · LPV representations · parameterized LMIs · digital fuzzy control · stability analysis</p>
-        </article>
-        <article>
-          <span>03</span>
-          <h3>Marine Autonomy and Path Following</h3>
-          <p>AUV / UUV path following · underwater gliders · USV control · marine formation operation</p>
-        </article>
-        <article>
-          <span>04</span>
-          <h3>Data-Driven and Autonomy-Oriented Control</h3>
-          <p>Hybrid model-based/data-driven control · autonomy algorithm validation · mission-oriented control design</p>
-        </article>
+      <section class="pv-section" aria-labelledby="selected-journals">
+        <h2 class="pv-heading" id="selected-journals">Selected Earlier Journal Publications</h2>
+        <div class="pv-list pv-earlier"><article class="pv-paper">
+        <div class="pv-venue"><span>Automatica</span><small>2017 · Vol. 77, pp. 14–17</small></div>
+        <div class="pv-paper-text"><h3><a href="https://doi.org/10.1016/j.automatica.2016.11.004" target="_blank" rel="noopener">Further refinement on controller design for linear systems with input saturation</a></h3><p>D. W. Kim</p></div>
+        <a class="pv-doi" href="https://doi.org/10.1016/j.automatica.2016.11.004" target="_blank" rel="noopener" aria-label="Open article: Further refinement on controller design for linear systems with input saturation">DOI <span aria-hidden="true">↗</span></a>
+      </article><article class="pv-paper">
+        <div class="pv-venue"><span>Automatica</span><small>2015 · Vol. 58, pp. 15–21</small></div>
+        <div class="pv-paper-text"><h3><a href="https://doi.org/10.1016/j.automatica.2015.04.029" target="_blank" rel="noopener">Tracking of REMUS autonomous underwater vehicles with actuator saturations</a></h3><p>D. W. Kim</p></div>
+        <a class="pv-doi" href="https://doi.org/10.1016/j.automatica.2015.04.029" target="_blank" rel="noopener" aria-label="Open article: Tracking of REMUS autonomous underwater vehicles with actuator saturations">DOI <span aria-hidden="true">↗</span></a>
+      </article><article class="pv-paper">
+        <div class="pv-venue"><span>IEEE Transactions on Cybernetics</span><small>2014 · Vol. 44, no. 3, pp. 394–405</small></div>
+        <div class="pv-paper-text"><h3><a href="https://doi.org/10.1109/TCYB.2013.2256781" target="_blank" rel="noopener">Relaxed LMI conditions for local stability and local stabilization of continuous-time Takagi-Sugeno fuzzy systems</a></h3><p>D. H. Lee and D. W. Kim</p></div>
+        <a class="pv-doi" href="https://doi.org/10.1109/TCYB.2013.2256781" target="_blank" rel="noopener" aria-label="Open article: Relaxed LMI conditions for local stability and local stabilization of continuous-time Takagi-Sugeno fuzzy systems">DOI <span aria-hidden="true">↗</span></a>
+      </article><article class="pv-paper">
+        <div class="pv-venue"><span>IEEE Transactions on Fuzzy Systems</span><small>2010 · Vol. 18, no. 2, pp. 251–260</small></div>
+        <div class="pv-paper-text"><h3>Fuzzy stabilization of nonlinear systems under sampled-data feedback: an exact discrete-time model approach</h3><p>D. W. Kim, H. J. Lee, and M. Tomizuka</p></div>
+        <span class="pv-doi-empty"></span>
+      </article><article class="pv-paper">
+        <div class="pv-venue"><span>Automatica</span><small>2009 · Vol. 45, no. 6, pp. 1518–1523</small></div>
+        <div class="pv-paper-text"><h3><a href="https://doi.org/10.1016/j.automatica.2009.02.009" target="_blank" rel="noopener">Stability connection between sampled-data fuzzy control systems with quantization and their approximate discrete-time model</a></h3><p>D. W. Kim and H. J. Lee</p></div>
+        <a class="pv-doi" href="https://doi.org/10.1016/j.automatica.2009.02.009" target="_blank" rel="noopener" aria-label="Open article: Stability connection between sampled-data fuzzy control systems with quantization and their approximate discrete-time model">DOI <span aria-hidden="true">↗</span></a>
+      </article><article class="pv-paper">
+        <div class="pv-venue"><span>Automatica</span><small>2008 · Vol. 44, no. 3, pp. 851–856</small></div>
+        <div class="pv-paper-text"><h3><a href="https://doi.org/10.1016/j.automatica.2007.07.003" target="_blank" rel="noopener">Theoretical justification of approximate norm minimization method for intelligent digital redesign</a></h3><p>D. W. Kim, J. B. Park, and Y. H. Joo</p></div>
+        <a class="pv-doi" href="https://doi.org/10.1016/j.automatica.2007.07.003" target="_blank" rel="noopener" aria-label="Open article: Theoretical justification of approximate norm minimization method for intelligent digital redesign">DOI <span aria-hidden="true">↗</span></a>
+      </article><article class="pv-paper">
+        <div class="pv-venue"><span>Automatica</span><small>2007 · Vol. 43, no. 10, pp. 1671–1683</small></div>
+        <div class="pv-paper-text"><h3><a href="https://doi.org/10.1016/j.automatica.2007.01.025" target="_blank" rel="noopener">Effective digital implementation of fuzzy control systems based on approximate discrete-time models</a></h3><p>D. W. Kim, J. B. Park, and Y. H. Joo</p></div>
+        <a class="pv-doi" href="https://doi.org/10.1016/j.automatica.2007.01.025" target="_blank" rel="noopener" aria-label="Open article: Effective digital implementation of fuzzy control systems based on approximate discrete-time models">DOI <span aria-hidden="true">↗</span></a>
+      </article></div>
       </section>
 
-      <section class="pub-section-head pub-head-spaced">
-        <p class="eyebrow small">Landmark Publications</p>
-        <h2>Selected papers defining the research trajectory.</h2>
-      </section>
-
-      <section class="landmark-list">
-
-        <article class="landmark-paper featured-landmark">
-          <div class="paper-index"><strong>01</strong><span>Automatica · 2015</span></div>
-          <div class="paper-main">
-            <h3>Tracking of REMUS autonomous underwater vehicles with actuator saturations</h3>
-            <p class="paper-authors">D. W. Kim</p>
-            <p class="paper-theme">Marine Autonomy · Nonlinear Control · Input Saturation</p>
+      <section class="pv-section" aria-labelledby="conference-publications">
+        <h2 class="pv-heading" id="conference-publications">Recent Conference Presentations</h2>
+        <div class="pv-events pv-yearly-events">
+          <div class="pv-year-group pv-conference-year">
+            <h3 class="pv-year">2026<small class="pv-year-total">12 papers</small></h3>
+            <div class="pv-list">
+            <details class="pv-conf-details">
+              <summary class="pv-event">
+                <time datetime="2026-12">Dec</time>
+                <span class="pv-event-name" title="Korea Society for Naval Science &amp; Technology">KNST Winter Conference</span>
+                <span class="pv-event-count">5 papers</span>
+                <span class="pv-chevron" aria-hidden="true"></span>
+              </summary>
+              <ul class="pv-event-papers">
+                <li><span lang="ko">방위각 측정을 이용한 다중 센서 통합 탐지 및 추적</span><small>J. W. Ryu and D. Kim</small></li>
+                <li><span lang="ko">PD 제어 기법을 적용한 만타형 해양생물모사 수중로봇의 수평면 경로 추종</span><small>G. W. Lee and D. Kim</small></li>
+                <li><span lang="ko">외란 관측기를 이용한 T-S 퍼지 모델 기반 무인잠수정의 수평면 유도 법칙</span><small>D. G. Lee and D. Kim</small></li>
+                <li><span lang="ko">입수 충격을 고려한 수공양용 무인 이동체의 경로 추종을 위한 비선형 제어기 설계</span><small>H. H. Lee and D. Kim</small></li>
+                <li><span lang="ko">무인잠수정의 수평 경로 추종을 위한 데이터 기반 선회 제어기 설계 및 PIL 검증</span><small>J. W. Ryu and D. Kim</small></li>
+              </ul>
+            </details>
+            <details class="pv-conf-details">
+              <summary class="pv-event">
+                <time datetime="2026-11">Nov</time>
+                <span class="pv-event-name">CICS · KIEE / IEIE</span>
+                <span class="pv-event-count">4 papers</span>
+                <span class="pv-chevron" aria-hidden="true"></span>
+              </summary>
+              <ul class="pv-event-papers">
+                <li><span lang="ko">외란 관측기를 이용한 T-S 퍼지 모델 기반 무인잠수정의 수직면 유도 법칙 설계</span><small>D. G. Lee and D. Kim</small></li>
+                <li><span lang="ko">PD 제어 기법을 적용한 만타형 해양생물모사 수중로봇의 수직면 경로 추종</span><small>G. W. Lee and D. Kim</small></li>
+                <li><span lang="ko">입수 충격을 고려한 수공양용 무인 이동체의 수직 경로 추종을 위한 비선형 제어기 설계</span><small>H. H. Lee and D. Kim</small></li>
+                <li><span lang="ko">무인잠수정의 수직 경로 추종을 위한 데이터 기반 깊이 제어기 설계 및 PIL 검증</span><small>J. W. Ryu and D. Kim</small></li>
+              </ul>
+            </details>
+            <details class="pv-conf-details">
+              <summary class="pv-event">
+                <time datetime="2026-04">Apr</time>
+                <span class="pv-event-name">IICC · KIEE / IEIE</span>
+                <span class="pv-event-count">3 papers</span>
+                <span class="pv-chevron" aria-hidden="true"></span>
+              </summary>
+              <ul class="pv-event-papers">
+                <li><span lang="ko">T-S 퍼지 모델 기반 입력제약을 이용한 무인잠수정의 유도 법칙 설계</span><small>D. G. Lee and D. Kim</small></li>
+                <li><span lang="ko">무인수상정의 경로 추종을 위한 이산시간 데이터 기반 제어기 설계</span><small>J. W. Ryu and D. Kim</small></li>
+                <li><span lang="ko">외란이 존재하는 수공양용형 무인 이동체의 장벽 함수 기반 적응형 슬라이딩 제어기 설계</span><small>H. H. Lee and D. Kim</small></li>
+              </ul>
+            </details>
+            </div>
           </div>
-          <p class="paper-significance">Representative Automatica paper connecting nonlinear control theory with AUV path-following applications.</p>
-        </article>
-
-        <article class="landmark-paper">
-          <div class="paper-index"><strong>02</strong><span>Automatica · 2017</span></div>
-          <div class="paper-main">
-            <h3>Further refinement on controller design for linear systems with input saturation</h3>
-            <p class="paper-authors">D. W. Kim</p>
-            <p class="paper-theme">Input Saturation · Control Theory</p>
+          <div class="pv-year-group pv-conference-year">
+            <h3 class="pv-year">2025<small class="pv-year-total">3 papers</small></h3>
+            <div class="pv-list">
+            <details class="pv-conf-details">
+              <summary class="pv-event">
+                <time datetime="2025-12">Dec</time>
+                <span class="pv-event-name" title="Korea Society for Naval Science &amp; Technology">KNST Winter Conference</span>
+                <span class="pv-event-count">1 paper</span>
+                <span class="pv-chevron" aria-hidden="true"></span>
+              </summary>
+              <ul class="pv-event-papers">
+                <li><span lang="ko">T-S 퍼지 모델 기반 무인수상정의 유도 법칙 설계</span><small>D. G. Lee and D. Kim</small></li>
+              </ul>
+            </details>
+            <details class="pv-conf-details">
+              <summary class="pv-event">
+                <time datetime="2025-10">Oct</time>
+                <span class="pv-event-name">CICS · KIEE</span>
+                <span class="pv-event-count">2 papers</span>
+                <span class="pv-chevron" aria-hidden="true"></span>
+              </summary>
+              <ul class="pv-event-papers">
+                <li><span lang="ko">무인수상정의 경로 추종을 위한 측정 잡음 그리고 외란을 고려한 베리어 함수 기반 적응 슬라이딩모드제어</span><small>H. H. Lee and D. Kim</small></li>
+                <li><span lang="ko">무인수상정의 경로 추종을 위한 데이터 기반 제어기 설계</span><small>J. W. Ryu and D. Kim</small></li>
+              </ul>
+            </details>
+            </div>
           </div>
-          <p class="paper-significance">A theoretical contribution to controller design under actuator saturation constraints.</p>
-        </article>
-
-        <article class="landmark-paper">
-          <div class="paper-index"><strong>03</strong><span>Automatica · 2009</span></div>
-          <div class="paper-main">
-            <h3>Stability connection between sampled-data fuzzy control systems with quantization and their approximate discrete-time model</h3>
-            <p class="paper-authors">D. W. Kim and H. J. Lee</p>
-            <p class="paper-theme">Sampled-Data Control · Quantization · Fuzzy Control</p>
-          </div>
-          <p class="paper-significance">Establishes a stability connection between sampled-data fuzzy systems and approximate discrete-time models.</p>
-        </article>
-
-        <article class="landmark-paper">
-          <div class="paper-index"><strong>04</strong><span>Automatica · 2008</span></div>
-          <div class="paper-main">
-            <h3>Theoretical justification of approximate norm minimization method for intelligent digital redesign</h3>
-            <p class="paper-authors">D. W. Kim, J. B. Park, and Y. H. Joo</p>
-            <p class="paper-theme">Digital Redesign · Nonlinear Control · Intelligent Control</p>
-          </div>
-          <p class="paper-significance">Provides theoretical foundations for intelligent digital redesign methods.</p>
-        </article>
-
-        <article class="landmark-paper">
-          <div class="paper-index"><strong>05</strong><span>Automatica · 2007</span></div>
-          <div class="paper-main">
-            <h3>Effective digital implementation of fuzzy control systems based on approximate discrete-time models</h3>
-            <p class="paper-authors">D. W. Kim, J. B. Park, and Y. H. Joo</p>
-            <p class="paper-theme">Digital Fuzzy Control · Approximate Discrete-Time Modeling</p>
-          </div>
-          <p class="paper-significance">Early contribution linking fuzzy control implementation with approximate discrete-time models.</p>
-        </article>
-
-        <article class="landmark-paper">
-          <div class="paper-index"><strong>06</strong><span>IEEE TFS · 2010</span></div>
-          <div class="paper-main">
-            <h3>Fuzzy stabilization of nonlinear systems under sampled-data feedback: an exact discrete-time model approach</h3>
-            <p class="paper-authors">D. W. Kim, H. J. Lee, and M. Tomizuka</p>
-            <p class="paper-theme">T-S Fuzzy Systems · Sampled-Data Feedback · Nonlinear Stabilization</p>
-          </div>
-          <p class="paper-significance">Develops sampled-data fuzzy stabilization using an exact discrete-time model approach.</p>
-        </article>
-
-        <article class="landmark-paper">
-          <div class="paper-index"><strong>07</strong><span>IEEE TCYB · 2014</span></div>
-          <div class="paper-main">
-            <h3>Relaxed LMI conditions for local stability and local stabilization of continuous-time Takagi-Sugeno fuzzy systems</h3>
-            <p class="paper-authors">D. H. Lee and D. W. Kim</p>
-            <p class="paper-theme">T-S Fuzzy Systems · LMI Conditions · Local Stability</p>
-          </div>
-          <p class="paper-significance">Representative contribution to relaxed LMI-based stability and stabilization analysis for T-S fuzzy systems.</p>
-        </article>
-
-        <article class="landmark-paper">
-          <div class="paper-index"><strong>08</strong><span>IEEE TFS · 2023</span></div>
-          <div class="paper-main">
-            <h3>Relaxed conditions for parameterized linear matrix inequality in the form of double fuzzy summation</h3>
-            <p class="paper-authors">D. W. Kim and D. H. Lee</p>
-            <p class="paper-theme">Parameterized LMI · Fuzzy Summation · Fuzzy Systems</p>
-          </div>
-          <p class="paper-significance">Recent IEEE TFS contribution advancing relaxed LMI conditions for parameterized fuzzy-system analysis.</p>
-        </article>
-
-        <article class="landmark-paper">
-          <div class="paper-index"><strong>09</strong><span>Ocean Engineering · 2025</span></div>
-          <div class="paper-main">
-            <h3>Three-dimensional path-following control of nonlinear autonomous underwater vehicles with actuator saturation</h3>
-            <p class="paper-authors">M. H. Kim, D. H. Lee, and D. W. Kim</p>
-            <p class="paper-theme">AUV Path Following · Actuator Saturation · Marine Autonomy</p>
-          </div>
-          <p class="paper-significance">Extends nonlinear control and saturation-aware design to three-dimensional AUV path-following problems.</p>
-        </article>
-
-        <article class="landmark-paper">
-          <div class="paper-index"><strong>10</strong><span>MATCOM · 2026</span></div>
-          <div class="paper-main">
-            <h3>Finite-time residual compensation for control-affine nonlinear systems under input saturation and unmatched disturbances</h3>
-            <p class="paper-authors">D. Kim</p>
-            <p class="paper-theme">Residual Compensation · Input Saturation · Nonlinear Control</p>
-          </div>
-          <p class="paper-significance">Recent theoretical extension toward finite-time residual compensation under input saturation and unmatched disturbances.</p>
-        </article>
-
-      </section>
-
-      <section class="pub-section-head pub-head-spaced">
-        <p class="eyebrow small">Selected Recent Publications</p>
-        <h2>Recent theory and marine-autonomy extensions.</h2>
-      </section>
-
-      <section class="recent-pub-grid">
-        <article>
-          <time>2026</time>
-          <h3>Finite-time residual compensation for control-affine nonlinear systems under input saturation and unmatched disturbances</h3>
-          <p>Mathematics and Computers in Simulation</p>
-        </article>
-        <article>
-          <time>2025</time>
-          <h3>Three-dimensional path-following control of nonlinear autonomous underwater vehicles with actuator saturation</h3>
-          <p>Ocean Engineering</p>
-        </article>
-        <article>
-          <time>2025</time>
-          <h3>Relaxed conditions for parameterized linear matrix inequality in the form of nested fuzzy summations</h3>
-          <p>Applied Mathematics and Computation</p>
-        </article>
-        <article>
-          <time>2024</time>
-          <h3>Harnessing membership function dynamics for stability analysis of T-S fuzzy systems</h3>
-          <p>Information Sciences</p>
-        </article>
-        <article>
-          <time>2024</time>
-          <h3>On the local quadratic stability of T-S fuzzy systems in the vicinity of the origin</h3>
-          <p>Fuzzy Sets and Systems</p>
-        </article>
-        <article class="subtle-recent">
-          <time>2025</time>
-          <h3>Data-driven path-following control for unmanned surface vehicles</h3>
-          <p>Scientific Reports · Recent lab direction</p>
-        </article>
-      </section>
-
-      <section class="pub-section-head pub-head-spaced compact-theme-head">
-        <p class="eyebrow small">Publications by Research Theme</p>
-      </section>
-
-      <section class="theme-publication-grid">
-        <article>
-          <h3>Control Theory Foundations</h3>
-          <p>Automatica 2017 · Automatica 2009 · Automatica 2008 · MATCOM 2026</p>
-        </article>
-        <article>
-          <h3>Fuzzy / LPV / LMI Systems</h3>
-          <p>IEEE TFS 2010 · IEEE TCYB 2014 · IEEE TFS 2023 · Information Sciences 2024 · Fuzzy Sets and Systems 2024 · Applied Mathematics and Computation 2025</p>
-        </article>
-        <article>
-          <h3>Marine Autonomy and Path Following</h3>
-          <p>Automatica 2015 · Ocean Engineering 2025 · AUV / UUV / USV path-following publications</p>
-        </article>
-        <article>
-          <h3>Data-Driven and Autonomy-Oriented Control</h3>
-          <p>Scientific Reports 2025 · IEEE Access 2023 · data-driven control and reinforcement-learning-oriented control design papers</p>
-        </article>
-      </section>
-
-      <section class="publication-profile-strip">
-        <div>
-          <p class="eyebrow small">Full Publication Record</p>
-          <h2>Complete list available through academic profiles.</h2>
-        </div>
-        <div class="profile-link-row real-icon-links">
-          <a href="https://scholar.google.com/citations?user=nd1Wk9EAAAAJ&hl=en" target="_blank" rel="noopener">
-            <img src="assets/google-scholar-icon.svg" alt="" /> Google Scholar
-          </a>
-          <a href="https://orcid.org/0000-0002-4176-2082" target="_blank" rel="noopener">
-            <img src="assets/orcid-icon.png" alt="" /> ORCID
-          </a>
-          <a href="https://sejong.elsevierpure.com/en/persons/dowan-kim/" target="_blank" rel="noopener">
-            <img src="assets/elsevier-pure-icon.svg" alt="" /> Elsevier Pure
-          </a>
         </div>
       </section>
 
+      <section class="pv-section" aria-labelledby="publication-records">
+        <h2 class="pv-heading" id="publication-records">Full Publication Record</h2>
+        <div class="pv-profiles">
+          <a href="https://scholar.google.com/citations?hl=en&amp;user=nd1Wk9EAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">↗</span></a>
+          <a href="https://orcid.org/0000-0002-4176-2082" target="_blank" rel="noopener">ORCID <span aria-hidden="true">↗</span></a>
+          <a href="https://sejong.elsevierpure.com/en/persons/dowan-kim/" target="_blank" rel="noopener">Elsevier Pure <span aria-hidden="true">↗</span></a>
+          <a href="https://prof.sejong.ac.kr/dwk/research-activities/research-activities.do" target="_blank" rel="noopener">Sejong University <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
     </div>
   </section>
 </main>
