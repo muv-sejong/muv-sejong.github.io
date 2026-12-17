@@ -20,29 +20,29 @@
   <link rel="stylesheet" href="style.css?v=94" />
 
 <style>
-/* v116: Publications-only styling. Shared styles and other pages remain intact. */
+/* v120: Publications-only styling; inherit the common font and use the existing site-wide color tokens. */
 .publications-v116{background:linear-gradient(180deg,#080a0d,#050505 40%,#030507);padding-top:clamp(48px,6vw,90px);padding-bottom:clamp(52px,7vw,105px)}
 .publications-v116 .section-inner{max-width:1320px}
 .publications-v116 .pv-section{margin:0 0 clamp(48px,6vw,80px);min-width:0}
 .publications-v116 .pv-section:last-child{margin-bottom:0}
-.publications-v116 .pv-heading{margin:0 0 21px;color:#f5f7fa;font-size:clamp(24px,3vw,39px);font-weight:780;letter-spacing:-.038em;line-height:1.15;text-transform:none}
+.publications-v116 .pv-heading{margin:0 0 21px;color:var(--muv-text-main,rgba(255,255,255,.92));font-size:clamp(24px,2.6vw,37px);font-weight:750;letter-spacing:-.025em;line-height:1.13;text-transform:none}
 .publications-v116 .pv-year-group{display:grid;grid-template-columns:86px minmax(0,1fr);gap:22px;border-top:1px solid rgba(255,255,255,.20);min-width:0}
-.publications-v116 .pv-year{margin:19px 0 0;font-size:clamp(20px,2vw,26px);font-weight:750;letter-spacing:-.04em;color:#8fc6ef;line-height:1.25;text-transform:none}
+.publications-v116 .pv-year{margin:19px 0 0;font-size:clamp(20px,2vw,26px);font-weight:750;letter-spacing:-.04em;color:var(--muv-blue,#66d7ff);line-height:1.25;text-transform:none}
 .publications-v116 .pv-list{min-width:0}
 .publications-v116 .pv-paper{display:grid;grid-template-columns:minmax(170px,0.29fr) minmax(0,1fr) 50px;gap:20px;align-items:start;padding:17px 0;border-bottom:1px solid rgba(255,255,255,.10);min-width:0}
 .publications-v116 .pv-year-group .pv-paper:last-child{border-bottom:0}
 .publications-v116 .pv-year-group:last-child{border-bottom:1px solid rgba(255,255,255,.20)}
 .publications-v116 .pv-venue{min-width:0;line-height:1.38}
-.publications-v116 .pv-venue span{display:block;color:#a9cbe4;font-weight:660;font-size:14px;overflow-wrap:break-word}
-.publications-v116 .pv-venue small{display:block;margin-top:5px;color:#a2a9b2;font-size:12px;line-height:1.4}
+.publications-v116 .pv-venue span{display:block;color:var(--muv-blue,#66d7ff);font-weight:660;font-size:14px;overflow-wrap:break-word}
+.publications-v116 .pv-venue small{display:block;margin-top:5px;color:var(--muv-text-muted,rgba(255,255,255,.60));font-size:12px;line-height:1.4}
 .publications-v116 .pv-paper-text{min-width:0}
-.publications-v116 .pv-paper-text h3{margin:0 0 5px;color:#eff2f6;font-size:clamp(15px,1.25vw,18px);font-weight:620;letter-spacing:0;line-height:1.45;text-transform:none;overflow-wrap:break-word;text-wrap:pretty}
+.publications-v116 .pv-paper-text h3{margin:0 0 5px;color:var(--muv-text-main,rgba(255,255,255,.92));font-size:clamp(16px,1.3vw,19px);font-weight:650;letter-spacing:0;line-height:1.45;text-transform:none;overflow-wrap:break-word;text-wrap:pretty}
 .publications-v116 .pv-paper-text h3 a{color:inherit;text-decoration:none}
-.publications-v116 .pv-paper-text h3 a:hover{color:#9fd2f8}
-.publications-v116 .pv-paper-text p{margin:0;color:#a7aeb7;font-size:13px;line-height:1.4}
-.publications-v116 .pv-doi{align-self:start;justify-self:end;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;color:#90c6ed;font-size:11px;font-weight:750;text-decoration:none;letter-spacing:.02em;border-bottom:1px solid transparent;padding:3px 0}
-.publications-v116 .pv-doi:hover{border-color:#90c6ed}
-.publications-v116 a:focus-visible,.publications-v116 summary:focus-visible{outline:2px solid #8fc6ef;outline-offset:4px}
+.publications-v116 .pv-paper-text h3 a:hover{color:var(--muv-blue,#66d7ff)}
+.publications-v116 .pv-paper-text p{margin:0;color:var(--muv-text-muted,rgba(255,255,255,.60));font-size:13px;line-height:1.4}
+.publications-v116 .pv-doi{align-self:start;justify-self:end;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;color:var(--muv-blue,#66d7ff);font-size:11px;font-weight:750;text-decoration:none;letter-spacing:.02em;border-bottom:1px solid transparent;padding:3px 0}
+.publications-v116 .pv-doi:hover{border-color:var(--muv-blue,#66d7ff)}
+.publications-v116 a:focus-visible,.publications-v116 summary:focus-visible{outline:2px solid var(--muv-blue,#66d7ff);outline-offset:4px}
 .publications-v116 .pv-earlier{border-top:1px solid rgba(255,255,255,.20)}
 .publications-v116 .pv-earlier .pv-paper{grid-template-columns:minmax(200px,0.32fr) minmax(0,1fr) 50px}
 .publications-v116 .pv-events{border-top:1px solid rgba(255,255,255,.20)}
@@ -50,34 +50,33 @@
 .publications-v116 .pv-event{display:grid;grid-template-columns:86px minmax(0,1fr) 78px 17px;gap:22px;align-items:center;padding:18px 0;min-width:0;list-style:none}
 .publications-v116 .pv-event::-webkit-details-marker{display:none}
 .publications-v116 .pv-conf-details summary{cursor:pointer}
-.publications-v116 .pv-event time{font-size:14px;color:#9cc7e7;font-weight:700;white-space:nowrap}
-.publications-v116 .pv-event-name{font-size:clamp(15px,1.35vw,18px);color:#f0f3f6;font-weight:600;line-height:1.4}
-.publications-v116 .pv-event-count{color:#aeb7c4;font-size:13px;font-weight:600;text-align:right;white-space:nowrap}
-.publications-v116 .pv-chevron{justify-self:end;width:8px;height:8px;border-right:1.5px solid #a9cbe4;border-bottom:1.5px solid #a9cbe4;transform:rotate(45deg);margin-right:3px;margin-bottom:4px}
+.publications-v116 .pv-event time{font-size:14px;color:var(--muv-blue,#66d7ff);font-weight:700;white-space:nowrap}
+.publications-v116 .pv-event-name{font-size:clamp(15px,1.35vw,18px);color:var(--muv-text-main,rgba(255,255,255,.92));font-weight:600;line-height:1.4}
+.publications-v116 .pv-event-count{color:var(--muv-text-muted,rgba(255,255,255,.60));font-size:13px;font-weight:600;text-align:right;white-space:nowrap}
+.publications-v116 .pv-chevron{justify-self:end;width:8px;height:8px;border-right:1.5px solid var(--muv-blue,#66d7ff);border-bottom:1.5px solid var(--muv-blue,#66d7ff);transform:rotate(45deg);margin-right:3px;margin-bottom:4px}
 .publications-v116 .pv-conf-details[open] .pv-chevron{transform:rotate(225deg);margin-bottom:-4px}
-.publications-v116 .pv-event-papers{margin:0 0 14px 108px;padding:0 0 0 17px;color:#dce2e9;font-size:14px;line-height:1.55}
+.publications-v116 .pv-event-papers{margin:0 0 14px 108px;padding:0 0 0 17px;color:var(--muv-text-body,rgba(255,255,255,.76));font-size:14px;line-height:1.55}
 .publications-v116 .pv-event-papers li{padding:5px 0 9px}
-.publications-v116 .pv-event-papers small{display:block;color:#a7aeb7;font-size:12px;margin-top:3px}
-.publications-v116 .pv-profiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.publications-v116 .pv-profiles a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 13px;border:1px solid rgba(255,255,255,.18);color:#eef3fa;font-size:14px;font-weight:650;text-decoration:none;min-width:0;line-height:1.3;background:rgba(255,255,255,.025)}
-.publications-v116 .pv-profiles a:hover{border-color:#8fc6ef;color:#a9d5f7}
-.publications-v116 .pv-profiles a span{color:#8fc6ef;flex:none}
+.publications-v116 .pv-event-papers small{display:block;color:var(--muv-text-muted,rgba(255,255,255,.60));font-size:12px;margin-top:3px}
+.publications-v116 .pv-profiles{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.publications-v116 .pv-profiles a{display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid var(--line,rgba(255,255,255,.18));color:var(--muv-text-main,rgba(255,255,255,.92));font-size:13px;font-weight:650;text-decoration:none;min-width:0;min-height:44px;line-height:1.4;background:rgba(255,255,255,.025)}
+.publications-v116 .pv-profiles a:hover{border-color:var(--muv-blue,#66d7ff);color:var(--muv-blue,#66d7ff)}
+.publications-v116 .pv-profiles a img{width:24px;height:24px;object-fit:contain;flex:none}
 @media(max-width:900px){
 .publications-v116 .pv-year-group{grid-template-columns:65px minmax(0,1fr);gap:17px}
 .publications-v116 .pv-paper{grid-template-columns:minmax(120px,.32fr) minmax(0,1fr) 36px;gap:13px}
 .publications-v116 .pv-earlier .pv-paper{grid-template-columns:minmax(150px,.34fr) minmax(0,1fr) 36px}
-.publications-v116 .pv-profiles{grid-template-columns:repeat(2,minmax(0,1fr))}
 .publications-v116 .pv-event{grid-template-columns:65px minmax(0,1fr) 65px 12px;gap:14px}
 .publications-v116 .pv-event-papers{margin-left:79px}
 }
 @media(max-width:640px){
-.publications-v116 .pv-heading{font-size:24px;margin-bottom:15px}
+.publications-v116 .pv-heading{font-size:clamp(22px,5.8vw,31px);margin-bottom:15px}
 .publications-v116 .pv-year-group{display:block;padding-top:12px}
 .publications-v116 .pv-year{margin:0 0 2px;font-size:21px}
 .publications-v116 .pv-paper,.publications-v116 .pv-earlier .pv-paper{grid-template-columns:minmax(0,1fr) 39px;gap:7px 10px;padding:13px 0}
 .publications-v116 .pv-venue{grid-column:1;grid-row:1}
-.publications-v116 .pv-venue span{font-size:12px}
-.publications-v116 .pv-venue small{font-size:11px;margin-top:3px}
+.publications-v116 .pv-venue span{font-size:13px}
+.publications-v116 .pv-venue small{font-size:12px;margin-top:3px}
 .publications-v116 .pv-paper-text{grid-column:1 / -1;grid-row:2}
 .publications-v116 .pv-paper-text h3{font-size:16px;line-height:1.43;margin-bottom:5px}
 .publications-v116 .pv-paper-text p{font-size:12px}
@@ -89,18 +88,30 @@
 .publications-v116 .pv-event .pv-chevron{grid-column:3;grid-row:2}
 .publications-v116 .pv-event-papers{margin-left:0;font-size:13px;padding-left:16px}
 .publications-v116 .pv-profiles{gap:8px}
-.publications-v116 .pv-profiles a{font-size:12px;padding:12px 10px}
+.publications-v116 .pv-profiles a{font-size:13px;padding:10px 12px}
 }
 
 /* v118: Conference years follow the journal list layout. */
 .publications-v116 .pv-yearly-events{border-top:0}
-.publications-v116 .pv-yearly-events .pv-year-total{display:block;margin-top:5px;font-size:12px;color:#aeb7c4;font-weight:600;letter-spacing:0;line-height:1.4;white-space:nowrap}
+.publications-v116 .pv-yearly-events .pv-year-total{display:block;margin-top:5px;font-size:12px;color:var(--muv-text-muted,rgba(255,255,255,.60));font-weight:600;letter-spacing:0;line-height:1.4;white-space:nowrap}
 .publications-v116 .pv-yearly-events .pv-conf-details:last-child{border-bottom:0}
 .publications-v116 .pv-yearly-events .pv-event-name{min-width:0;overflow-wrap:break-word}
 .publications-v116 .pv-yearly-events .pv-event-papers li{overflow-wrap:break-word;word-break:keep-all}
 @media(max-width:640px){
 .publications-v116 .pv-yearly-events .pv-year{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .publications-v116 .pv-yearly-events .pv-year-total{margin-top:0}
+}
+
+
+/* v121: Compact JCR rank labels; reuse site-wide blue/gold accents. */
+.publications-v116 .pv-venue .pv-jcr{margin-top:6px;font-size:12px;font-weight:700;line-height:1.35;letter-spacing:.01em;overflow-wrap:normal}
+.publications-v116 .pv-venue .pv-jcr-top{color:var(--muv-gold,#f2b940)}
+.publications-v116 .pv-venue .pv-jcr-q1{color:var(--muv-blue,#66d7ff)}
+.publications-v116 .pv-venue .pv-jcr-other{color:var(--muv-text-muted,rgba(255,255,255,.60))}
+.publications-v116 .pv-jcr-note{margin:16px 0 0;color:var(--muv-text-muted,rgba(255,255,255,.60));font-size:12px;line-height:1.5}
+@media(max-width:760px){
+.publications-v116 .pv-venue .pv-jcr{font-size:12px;margin-top:4px}
+.publications-v116 p.pv-jcr-note{font-size:12px!important;line-height:1.5!important}
 }
 </style>
 </head>
@@ -140,23 +151,23 @@
       <section class="pv-section" aria-labelledby="recent-journals">
         <h2 class="pv-heading" id="recent-journals">Recent Journal Publications</h2>
         <div class="pv-year-group"><h3 class="pv-year">2027</h3><div class="pv-list"><article class="pv-paper">
-        <div class="pv-venue"><span>Mathematics and Computers in Simulation</span><small>Vol. 253</small></div>
+        <div class="pv-venue"><span>Mathematics and Computers in Simulation</span><small>Vol. 253, pp. 846–861 · Mar. 2027</small><small class="pv-jcr pv-jcr-top" title="2025 JIF category: Mathematics, Applied" aria-label="JCR Top 1.0% · Q1; 2025 JIF category: Mathematics, Applied">JCR Top 1.0% · Q1</small></div>
         <div class="pv-paper-text"><h3><a href="https://doi.org/10.1016/j.matcom.2026.11.023" target="_blank" rel="noopener">Hybrid dynamic compensation for Lyapunov residual recovery under magnitude- and rate-limited actuation</a></h3><p>D. Kim</p></div>
         <a class="pv-doi" href="https://doi.org/10.1016/j.matcom.2026.11.023" target="_blank" rel="noopener" aria-label="Open article: Hybrid dynamic compensation for Lyapunov residual recovery under magnitude- and rate-limited actuation">DOI <span aria-hidden="true">↗</span></a>
       </article></div></div><div class="pv-year-group"><h3 class="pv-year">2026</h3><div class="pv-list"><article class="pv-paper">
-        <div class="pv-venue"><span>Mathematics and Computers in Simulation</span><small>Vol. 248, pp. 302–310</small></div>
+        <div class="pv-venue"><span>Mathematics and Computers in Simulation</span><small>Vol. 248, pp. 302–310</small><small class="pv-jcr pv-jcr-top" title="2025 JIF category: Mathematics, Applied" aria-label="JCR Top 1.0% · Q1; 2025 JIF category: Mathematics, Applied">JCR Top 1.0% · Q1</small></div>
         <div class="pv-paper-text"><h3><a href="https://doi.org/10.1016/j.matcom.2026.04.025" target="_blank" rel="noopener">Finite-time residual compensation for control-affine nonlinear systems under input saturation and unmatched disturbances</a></h3><p>D. Kim</p></div>
         <a class="pv-doi" href="https://doi.org/10.1016/j.matcom.2026.04.025" target="_blank" rel="noopener" aria-label="Open article: Finite-time residual compensation for control-affine nonlinear systems under input saturation and unmatched disturbances">DOI <span aria-hidden="true">↗</span></a>
       </article><article class="pv-paper">
-        <div class="pv-venue"><span>Journal of Electrical Engineering &amp; Technology</span></div>
+        <div class="pv-venue"><span>Journal of Electrical Engineering &amp; Technology</span><small class="pv-jcr pv-jcr-other" title="2025 JIF category: Engineering, Electrical &amp; Electronic" aria-label="JCR Top 65.5% · Q3; 2025 JIF category: Engineering, Electrical &amp; Electronic">JCR Top 65.5% · Q3</small></div>
         <div class="pv-paper-text"><h3><a href="https://doi.org/10.1007/s42835-026-02837-2" target="_blank" rel="noopener">Data-driven path-following control of discrete-time unmanned surface vehicles</a></h3><p>J. W. Ryu and D. Kim</p></div>
         <a class="pv-doi" href="https://doi.org/10.1007/s42835-026-02837-2" target="_blank" rel="noopener" aria-label="Open article: Data-driven path-following control of discrete-time unmanned surface vehicles">DOI <span aria-hidden="true">↗</span></a>
       </article><article class="pv-paper">
-        <div class="pv-venue"><span>Journal of Electrical Engineering &amp; Technology</span></div>
+        <div class="pv-venue"><span>Journal of Electrical Engineering &amp; Technology</span><small class="pv-jcr pv-jcr-other" title="2025 JIF category: Engineering, Electrical &amp; Electronic" aria-label="JCR Top 65.5% · Q3; 2025 JIF category: Engineering, Electrical &amp; Electronic">JCR Top 65.5% · Q3</small></div>
         <div class="pv-paper-text"><h3><a href="https://doi.org/10.1007/s42835-026-02829-2" target="_blank" rel="noopener">Design of barrier function-based sliding mode controller for hybrid aerial underwater unmanned vehicles with model uncertainty and disturbance</a></h3><p>H. H. Lee and D. Kim</p></div>
         <a class="pv-doi" href="https://doi.org/10.1007/s42835-026-02829-2" target="_blank" rel="noopener" aria-label="Open article: Design of barrier function-based sliding mode controller for hybrid aerial underwater unmanned vehicles with model uncertainty and disturbance">DOI <span aria-hidden="true">↗</span></a>
       </article><article class="pv-paper">
-        <div class="pv-venue"><span>Scientific Reports</span><small>Vol. 16, Art. 1718</small></div>
+        <div class="pv-venue"><span>Scientific Reports</span><small>Vol. 16, Article 1718</small><small class="pv-jcr pv-jcr-q1" title="2025 JIF category: Multidisciplinary Sciences" aria-label="JCR Top 14.5% · Q1; 2025 JIF category: Multidisciplinary Sciences">JCR Top 14.5% · Q1</small></div>
         <div class="pv-paper-text"><h3><a href="https://doi.org/10.1038/s41598-025-31357-8" target="_blank" rel="noopener">Data-driven path-following control for unmanned surface vehicles</a></h3><p>J. W. Ryu, S. Han, and D. Kim</p></div>
         <a class="pv-doi" href="https://doi.org/10.1038/s41598-025-31357-8" target="_blank" rel="noopener" aria-label="Open article: Data-driven path-following control for unmanned surface vehicles">DOI <span aria-hidden="true">↗</span></a>
       </article><article class="pv-paper">
@@ -164,23 +175,23 @@
         <div class="pv-paper-text"><h3><a href="https://doi.org/10.5370/KIEE.2026.75.3.615" target="_blank" rel="noopener">Barrier-function-based adaptive sliding mode control for path following of USV with unknown disturbance</a></h3><p>H. H. Lee and D. Kim</p></div>
         <a class="pv-doi" href="https://doi.org/10.5370/KIEE.2026.75.3.615" target="_blank" rel="noopener" aria-label="Open article: Barrier-function-based adaptive sliding mode control for path following of USV with unknown disturbance">DOI <span aria-hidden="true">↗</span></a>
       </article></div></div><div class="pv-year-group"><h3 class="pv-year">2025</h3><div class="pv-list"><article class="pv-paper">
-        <div class="pv-venue"><span>Ocean Engineering</span><small>Vol. 317, Art. 119966</small></div>
+        <div class="pv-venue"><span>Ocean Engineering</span><small>Vol. 317, Article 119966</small><small class="pv-jcr pv-jcr-top" title="2025 JIF category: Engineering, Marine" aria-label="JCR Top 1.9% · Q1; 2025 JIF category: Engineering, Marine">JCR Top 1.9% · Q1</small></div>
         <div class="pv-paper-text"><h3><a href="https://doi.org/10.1016/j.oceaneng.2024.119966" target="_blank" rel="noopener">Three-dimensional path-following control of nonlinear autonomous underwater vehicles with actuator saturation</a></h3><p>M. H. Kim, D. Lee, and D. W. Kim</p></div>
         <a class="pv-doi" href="https://doi.org/10.1016/j.oceaneng.2024.119966" target="_blank" rel="noopener" aria-label="Open article: Three-dimensional path-following control of nonlinear autonomous underwater vehicles with actuator saturation">DOI <span aria-hidden="true">↗</span></a>
       </article><article class="pv-paper">
-        <div class="pv-venue"><span>Applied Mathematics and Computation</span><small>Vol. 487, Art. 129079</small></div>
+        <div class="pv-venue"><span>Applied Mathematics and Computation</span><small>Vol. 487, Article 129079</small><small class="pv-jcr pv-jcr-top" title="2025 JIF category: Mathematics, Applied" aria-label="JCR Top 4.2% · Q1; 2025 JIF category: Mathematics, Applied">JCR Top 4.2% · Q1</small></div>
         <div class="pv-paper-text"><h3><a href="https://doi.org/10.1016/j.amc.2024.129079" target="_blank" rel="noopener">Relaxed conditions for parameterized linear matrix inequality in the form of nested fuzzy summations</a></h3><p>D. W. Kim and D. Lee</p></div>
         <a class="pv-doi" href="https://doi.org/10.1016/j.amc.2024.129079" target="_blank" rel="noopener" aria-label="Open article: Relaxed conditions for parameterized linear matrix inequality in the form of nested fuzzy summations">DOI <span aria-hidden="true">↗</span></a>
       </article></div></div><div class="pv-year-group"><h3 class="pv-year">2024</h3><div class="pv-list"><article class="pv-paper">
-        <div class="pv-venue"><span>IEEE Transactions on Fuzzy Systems</span><small>Vol. 32, no. 3, pp. 1608–1612</small></div>
+        <div class="pv-venue"><span>IEEE Transactions on Fuzzy Systems</span><small>Vol. 32, no. 3, pp. 1608–1612</small><small class="pv-jcr pv-jcr-top" title="2025 JIF category: Engineering, Electrical &amp; Electronic" aria-label="JCR Top 5.0% · Q1; 2025 JIF category: Engineering, Electrical &amp; Electronic">JCR Top 5.0% · Q1</small></div>
         <div class="pv-paper-text"><h3><a href="https://doi.org/10.1109/TFUZZ.2023.3315290" target="_blank" rel="noopener">Relaxed conditions for parameterized linear matrix inequality in the form of double fuzzy summation</a></h3><p>D. W. Kim and D. Lee</p></div>
         <a class="pv-doi" href="https://doi.org/10.1109/TFUZZ.2023.3315290" target="_blank" rel="noopener" aria-label="Open article: Relaxed conditions for parameterized linear matrix inequality in the form of double fuzzy summation">DOI <span aria-hidden="true">↗</span></a>
       </article><article class="pv-paper">
-        <div class="pv-venue"><span>Fuzzy Sets and Systems</span><small>Vol. 497, Art. 109113</small></div>
+        <div class="pv-venue"><span>Fuzzy Sets and Systems</span><small>Vol. 497, Article 109113</small><small class="pv-jcr pv-jcr-top" title="2025 JIF category: Mathematics, Applied" aria-label="JCR Top 5.6% · Q1; 2025 JIF category: Mathematics, Applied">JCR Top 5.6% · Q1</small></div>
         <div class="pv-paper-text"><h3><a href="https://doi.org/10.1016/j.fss.2024.109113" target="_blank" rel="noopener">On the local quadratic stability of T-S fuzzy systems in the vicinity of the origin</a></h3><p>D. Lee and D. W. Kim</p></div>
         <a class="pv-doi" href="https://doi.org/10.1016/j.fss.2024.109113" target="_blank" rel="noopener" aria-label="Open article: On the local quadratic stability of T-S fuzzy systems in the vicinity of the origin">DOI <span aria-hidden="true">↗</span></a>
       </article><article class="pv-paper">
-        <div class="pv-venue"><span>Information Sciences</span><small>Vol. 681, Art. 121236</small></div>
+        <div class="pv-venue"><span>Information Sciences</span><small>Vol. 681, Article 121236</small><small class="pv-jcr pv-jcr-q1" title="2025 JIF category: Computer Science, Information Systems" aria-label="JCR Top 18.2% · Q1; 2025 JIF category: Computer Science, Information Systems">JCR Top 18.2% · Q1</small></div>
         <div class="pv-paper-text"><h3><a href="https://doi.org/10.1016/j.ins.2024.121236" target="_blank" rel="noopener">Harnessing membership function dynamics for stability analysis of T-S fuzzy systems</a></h3><p>D. Lee and D. W. Kim</p></div>
         <a class="pv-doi" href="https://doi.org/10.1016/j.ins.2024.121236" target="_blank" rel="noopener" aria-label="Open article: Harnessing membership function dynamics for stability analysis of T-S fuzzy systems">DOI <span aria-hidden="true">↗</span></a>
       </article></div></div>
@@ -189,34 +200,35 @@
       <section class="pv-section" aria-labelledby="selected-journals">
         <h2 class="pv-heading" id="selected-journals">Selected Earlier Journal Publications</h2>
         <div class="pv-list pv-earlier"><article class="pv-paper">
-        <div class="pv-venue"><span>Automatica</span><small>2017 · Vol. 77, pp. 14–17</small></div>
+        <div class="pv-venue"><span>Automatica</span><small>2017 · Vol. 77, pp. 14–17</small><small class="pv-jcr pv-jcr-q1" title="2025 JIF category: Engineering, Electrical &amp; Electronic" aria-label="JCR Top 15.0% · Q1; 2025 JIF category: Engineering, Electrical &amp; Electronic">JCR Top 15.0% · Q1</small></div>
         <div class="pv-paper-text"><h3><a href="https://doi.org/10.1016/j.automatica.2016.11.004" target="_blank" rel="noopener">Further refinement on controller design for linear systems with input saturation</a></h3><p>D. W. Kim</p></div>
         <a class="pv-doi" href="https://doi.org/10.1016/j.automatica.2016.11.004" target="_blank" rel="noopener" aria-label="Open article: Further refinement on controller design for linear systems with input saturation">DOI <span aria-hidden="true">↗</span></a>
       </article><article class="pv-paper">
-        <div class="pv-venue"><span>Automatica</span><small>2015 · Vol. 58, pp. 15–21</small></div>
+        <div class="pv-venue"><span>Automatica</span><small>2015 · Vol. 58, pp. 15–21</small><small class="pv-jcr pv-jcr-q1" title="2025 JIF category: Engineering, Electrical &amp; Electronic" aria-label="JCR Top 15.0% · Q1; 2025 JIF category: Engineering, Electrical &amp; Electronic">JCR Top 15.0% · Q1</small></div>
         <div class="pv-paper-text"><h3><a href="https://doi.org/10.1016/j.automatica.2015.04.029" target="_blank" rel="noopener">Tracking of REMUS autonomous underwater vehicles with actuator saturations</a></h3><p>D. W. Kim</p></div>
         <a class="pv-doi" href="https://doi.org/10.1016/j.automatica.2015.04.029" target="_blank" rel="noopener" aria-label="Open article: Tracking of REMUS autonomous underwater vehicles with actuator saturations">DOI <span aria-hidden="true">↗</span></a>
       </article><article class="pv-paper">
-        <div class="pv-venue"><span>IEEE Transactions on Cybernetics</span><small>2014 · Vol. 44, no. 3, pp. 394–405</small></div>
+        <div class="pv-venue"><span>IEEE Transactions on Cybernetics</span><small>2014 · Vol. 44, no. 3, pp. 394–405</small><small class="pv-jcr pv-jcr-top" title="2025 JIF category: Computer Science, Cybernetics" aria-label="JCR Top 1.5% · Q1; 2025 JIF category: Computer Science, Cybernetics">JCR Top 1.5% · Q1</small></div>
         <div class="pv-paper-text"><h3><a href="https://doi.org/10.1109/TCYB.2013.2256781" target="_blank" rel="noopener">Relaxed LMI conditions for local stability and local stabilization of continuous-time Takagi-Sugeno fuzzy systems</a></h3><p>D. H. Lee and D. W. Kim</p></div>
         <a class="pv-doi" href="https://doi.org/10.1109/TCYB.2013.2256781" target="_blank" rel="noopener" aria-label="Open article: Relaxed LMI conditions for local stability and local stabilization of continuous-time Takagi-Sugeno fuzzy systems">DOI <span aria-hidden="true">↗</span></a>
       </article><article class="pv-paper">
-        <div class="pv-venue"><span>IEEE Transactions on Fuzzy Systems</span><small>2010 · Vol. 18, no. 2, pp. 251–260</small></div>
+        <div class="pv-venue"><span>IEEE Transactions on Fuzzy Systems</span><small>2010 · Vol. 18, no. 2, pp. 251–260</small><small class="pv-jcr pv-jcr-top" title="2025 JIF category: Engineering, Electrical &amp; Electronic" aria-label="JCR Top 5.0% · Q1; 2025 JIF category: Engineering, Electrical &amp; Electronic">JCR Top 5.0% · Q1</small></div>
         <div class="pv-paper-text"><h3>Fuzzy stabilization of nonlinear systems under sampled-data feedback: an exact discrete-time model approach</h3><p>D. W. Kim, H. J. Lee, and M. Tomizuka</p></div>
         <span class="pv-doi-empty"></span>
       </article><article class="pv-paper">
-        <div class="pv-venue"><span>Automatica</span><small>2009 · Vol. 45, no. 6, pp. 1518–1523</small></div>
+        <div class="pv-venue"><span>Automatica</span><small>2009 · Vol. 45, no. 6, pp. 1518–1523</small><small class="pv-jcr pv-jcr-q1" title="2025 JIF category: Engineering, Electrical &amp; Electronic" aria-label="JCR Top 15.0% · Q1; 2025 JIF category: Engineering, Electrical &amp; Electronic">JCR Top 15.0% · Q1</small></div>
         <div class="pv-paper-text"><h3><a href="https://doi.org/10.1016/j.automatica.2009.02.009" target="_blank" rel="noopener">Stability connection between sampled-data fuzzy control systems with quantization and their approximate discrete-time model</a></h3><p>D. W. Kim and H. J. Lee</p></div>
         <a class="pv-doi" href="https://doi.org/10.1016/j.automatica.2009.02.009" target="_blank" rel="noopener" aria-label="Open article: Stability connection between sampled-data fuzzy control systems with quantization and their approximate discrete-time model">DOI <span aria-hidden="true">↗</span></a>
       </article><article class="pv-paper">
-        <div class="pv-venue"><span>Automatica</span><small>2008 · Vol. 44, no. 3, pp. 851–856</small></div>
+        <div class="pv-venue"><span>Automatica</span><small>2008 · Vol. 44, no. 3, pp. 851–856</small><small class="pv-jcr pv-jcr-q1" title="2025 JIF category: Engineering, Electrical &amp; Electronic" aria-label="JCR Top 15.0% · Q1; 2025 JIF category: Engineering, Electrical &amp; Electronic">JCR Top 15.0% · Q1</small></div>
         <div class="pv-paper-text"><h3><a href="https://doi.org/10.1016/j.automatica.2007.07.003" target="_blank" rel="noopener">Theoretical justification of approximate norm minimization method for intelligent digital redesign</a></h3><p>D. W. Kim, J. B. Park, and Y. H. Joo</p></div>
         <a class="pv-doi" href="https://doi.org/10.1016/j.automatica.2007.07.003" target="_blank" rel="noopener" aria-label="Open article: Theoretical justification of approximate norm minimization method for intelligent digital redesign">DOI <span aria-hidden="true">↗</span></a>
       </article><article class="pv-paper">
-        <div class="pv-venue"><span>Automatica</span><small>2007 · Vol. 43, no. 10, pp. 1671–1683</small></div>
+        <div class="pv-venue"><span>Automatica</span><small>2007 · Vol. 43, no. 10, pp. 1671–1683</small><small class="pv-jcr pv-jcr-q1" title="2025 JIF category: Engineering, Electrical &amp; Electronic" aria-label="JCR Top 15.0% · Q1; 2025 JIF category: Engineering, Electrical &amp; Electronic">JCR Top 15.0% · Q1</small></div>
         <div class="pv-paper-text"><h3><a href="https://doi.org/10.1016/j.automatica.2007.01.025" target="_blank" rel="noopener">Effective digital implementation of fuzzy control systems based on approximate discrete-time models</a></h3><p>D. W. Kim, J. B. Park, and Y. H. Joo</p></div>
         <a class="pv-doi" href="https://doi.org/10.1016/j.automatica.2007.01.025" target="_blank" rel="noopener" aria-label="Open article: Effective digital implementation of fuzzy control systems based on approximate discrete-time models">DOI <span aria-hidden="true">↗</span></a>
       </article></div>
+        <p class="pv-jcr-note">JCR rankings: 2025 JIF category data (2026 release). Rankings refer to journals, not individual papers.</p>
       </section>
 
       <section class="pv-section" aria-labelledby="conference-publications">
@@ -303,10 +315,9 @@
       <section class="pv-section" aria-labelledby="publication-records">
         <h2 class="pv-heading" id="publication-records">Full Publication Record</h2>
         <div class="pv-profiles">
-          <a href="https://scholar.google.com/citations?hl=en&amp;user=nd1Wk9EAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">↗</span></a>
-          <a href="https://orcid.org/0000-0002-4176-2082" target="_blank" rel="noopener">ORCID <span aria-hidden="true">↗</span></a>
-          <a href="https://sejong.elsevierpure.com/en/persons/dowan-kim/" target="_blank" rel="noopener">Elsevier Pure <span aria-hidden="true">↗</span></a>
-          <a href="https://prof.sejong.ac.kr/dwk/research-activities/research-activities.do" target="_blank" rel="noopener">Sejong University <span aria-hidden="true">↗</span></a>
+          <a href="https://scholar.google.com/citations?hl=en&amp;user=nd1Wk9EAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank" rel="noopener"><img src="assets/google-scholar-icon.svg" alt="" />Google Scholar</a>
+          <a href="https://orcid.org/0000-0002-4176-2082" target="_blank" rel="noopener"><img src="assets/orcid-icon.png" alt="" />ORCID</a>
+          <a href="https://sejong.elsevierpure.com/en/persons/dowan-kim/" target="_blank" rel="noopener"><img src="assets/elsevier-pure-icon.svg" alt="" />Elsevier Pure</a>
         </div>
       </section>
     </div>
